@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--text:#1d2330;--muted:#6b7280;--accent:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--line:#e3e6ea}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding:20px}
+  main{max-width:680px;margin:0 auto}
+  .card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h1{font-size:1.5rem;margin:0 0 6px} h2{font-size:1.15rem;margin:0 0 16px;line-height:1.4}
+  p.muted{color:var(--muted);margin:0 0 18px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted);font-size:.9rem}
+  .bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:18px;overflow:hidden}
+  .bar>div{height:100%;background:var(--accent);transition:width .2s}
+  .hint{font-size:.85rem;color:var(--muted);margin:-8px 0 14px}
+  label.choice{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:2px solid var(--line);border-radius:10px;
+               margin-bottom:10px;cursor:pointer;user-select:none;line-height:1.4}
+  label.choice:hover{border-color:#c5cbd3}
+  label.choice input{margin-top:3px;width:18px;height:18px;flex:none}
+  label.choice.selected{border-color:var(--accent);background:#eef2ff}
+  label.choice.correct{border-color:var(--ok);background:#ebfbee}
+  label.choice.wrong{border-color:var(--bad);background:#fff5f5}
+  .feedback{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:.95rem;line-height:1.45}
+  .feedback.ok{background:#ebfbee;color:#1b5e2b} .feedback.bad{background:#fff5f5;color:#8a1c1c}
+  .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff}
+  button.secondary{background:var(--line);color:var(--text)}
+  button:disabled{opacity:.45;cursor:default}
+  .score{font-size:3rem;font-weight:700;margin:6px 0}
+  .review{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+  .review div{padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem;line-height:1.45}
+  .review .q{font-weight:600} .tag{font-weight:700} .tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)}
+  a.home{display:inline-block;margin-bottom:12px;color:var(--muted);text-decoration:none;font-size:.9rem}
+  .error{color:var(--bad);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../">&larr; All pages</a>
+  <div class="card" id="app">Loading questions…</div>
+</main>
+<script src="../_shared/player.js"></script>
+
+<script>
+// Questions come from questions.json in this folder.
+// To use another file: qcm/?quiz=myquiz.json  (file placed in this same folder)
+const params = new URLSearchParams(location.search);
+const quizFile = params.get("quiz") || "questions.json";
+const app = document.getElementById("app");
+let quiz, order, current, results;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const answersOf = q => (Array.isArray(q.answer) ? q.answer : [q.answer]).map(Number);
+
+fetch(quizFile, { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("Could not load " + quizFile + " (" + r.status + ")"); return r.text(); })
+  .then(t => { try { return JSON.parse(t); } catch (e) { throw new Error(quizFile + " is not valid JSON:\n" + e.message); } })
+  .then(data => { quiz = data; validate(); showStart(); })
+  .catch(e => app.innerHTML = `<h1>Can't start the quiz</h1><p class="error">${esc(e.message)}</p>`);
+
+function validate() {
+  if (!Array.isArray(quiz.questions) || !quiz.questions.length) throw new Error("The file has no \"questions\" list.");
+  quiz.questions.forEach((q, i) => {
+    if (!q.question || !Array.isArray(q.choices) || q.choices.length < 2) throw new Error(`Question ${i + 1} needs "question" and at least 2 "choices".`);
+    if (answersOf(q).some(a => isNaN(a) || a < 0 || a >= q.choices.length)) throw new Error(`Question ${i + 1}: "answer" must be choice numbers starting at 0.`);
+  });
+}
+
+function showStart() {
+  document.title = quiz.title || "QCM";
+  app.innerHTML = `<h1>${esc(quiz.title || "QCM")}</h1>
+    <p class="muted">${esc(quiz.description || "")}</p>
+    <p>${quiz.questions.length} questions.</p>
+    <div class="actions"><button id="go">Start</button></div>`;
+  document.getElementById("go").onclick = start;
+}
+
+function start() {
+  order = quiz.questions.map((q, i) => {
+    const idx = q.choices.map((_, k) => k);
+    return { q, choiceOrder: quiz.shuffleChoices ? shuffle(idx) : idx };
+  });
+  if (quiz.shuffleQuestions) order = shuffle(order);
+  current = 0; results = [];
+  showQuestion();
+}
+
+function showQuestion() {
+  const { q, choiceOrder } = order[current];
+  const multi = answersOf(q).length > 1 || q.multiple === true;
+  const type = multi ? "checkbox" : "radio";
+  app.innerHTML = `
+    <div class="top"><span>Question ${current + 1} / ${order.length}</span><span>Score: ${results.filter(r => r.ok).length}</span></div>
+    <div class="bar"><div style="width:${current / order.length * 100}%"></div></div>
+    <h2>${esc(q.question)}</h2>
+    ${multi ? `<p class="hint">Several answers are correct.</p>` : ""}
+    <form id="f">${choiceOrder.map(k => `
+      <label class="choice" data-k="${k}"><input type="${type}" name="c" value="${k}"><span>${esc(q.choices[k])}</span></label>`).join("")}
+    </form>
+    <div id="fb"></div>
+    <div class="actions"><button id="check" disabled>Check</button></div>`;
+  const form = document.getElementById("f"), btn = document.getElementById("check");
+  form.onchange = () => {
+    form.querySelectorAll("label").forEach(l => l.classList.toggle("selected", l.querySelector("input").checked));
+    btn.disabled = !form.querySelector("input:checked");
+  };
+  btn.onclick = () => check(form, btn);
+}
+
+function check(form, btn) {
+  const { q } = order[current];
+  const correct = answersOf(q);
+  const picked = [...form.querySelectorAll("input:checked")].map(i => Number(i.value));
+  const ok = picked.length === correct.length && picked.every(p => correct.includes(p));
+  results.push({ q, picked, ok });
+  form.querySelectorAll("label").forEach(l => {
+    const k = Number(l.dataset.k);
+    l.querySelector("input").disabled = true;
+    l.classList.remove("selected");
+    if (correct.includes(k)) l.classList.add("correct");
+    else if (picked.includes(k)) l.classList.add("wrong");
+  });
+  document.getElementById("fb").innerHTML =
+    `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${ok ? "Correct!" : "Not quite."}</strong>${q.explanation ? " " + esc(q.explanation) : ""}</div>`;
+  const last = current === order.length - 1;
+  btn.textContent = last ? "See results" : "Next";
+  btn.onclick = () => { current++; last ? showResults() : showQuestion(); };
+}
+
+function showResults() {
+  const score = results.filter(r => r.ok).length;
+  const pct = Math.round(score / results.length * 100);
+  if (window.Player) Player.saveScore({ quiz: quiz.title || "QCM", version: quizFile, correct: score, total: results.length });
+  app.innerHTML = `<h1>Results</h1>
+    <div class="score">${score} / ${results.length}</div>
+    <p class="muted">${pct}% correct</p>
+    <div class="actions"><button id="again">Try again</button></div>
+    <div class="review">${results.map((r, i) => `
+      <div><span class="tag ${r.ok ? "ok" : "bad"}">${r.ok ? "✓" : "✗"}</span> <span class="q">${esc(r.q.question)}</span><br>
+      Correct answer: ${answersOf(r.q).map(a => esc(r.q.choices[a])).join(", ")}
+      ${r.ok ? "" : `<br>Your answer: ${r.picked.map(a => esc(r.q.choices[a])).join(", ")}`}</div>`).join("")}
+    </div>`;
+  document.getElementById("again").onclick = start;
+}
+</script>
+</body>
+</html>
