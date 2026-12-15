@@ -1,22 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>QCM practice</title>
-<style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1d2330;margin:0;padding:24px}
-  main{max-width:720px;margin:0 auto}
-  h1{font-size:1.6rem;margin:0 0 4px} p.sub{color:#667;margin:0 0 24px}
-  .card{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px;
-        text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform .1s}
-  .card:hover{transform:translateY(-2px)} .card span{color:#889;font-size:.85rem}
-  .board{background:#fff;border-radius:12px;padding:16px 18px;margin:0 0 24px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow-x:auto}
-  .board h2{font-size:1.2rem;margin:0 0 10px} .board h3{font-size:1rem;margin:16px 0 6px}
-  .board table{width:100%;border-collapse:collapse;font-size:.92rem} .board th{text-align:left;color:#667;font-weight:600}
-  .board td,.board th{padding:6px 4px;border-bottom:1px solid #eef0f3} .n{text-align:right;white-space:nowrap} .muted{color:#889;font-size:.85rem}
-  a{color:#6b2c5f}
-</style></head><body><main>
-<h1>QCM practice</h1><p class="sub">Pick a quiz below. <span id="player"></span></p>
-<div class="board" id="board"></div>
-<a class="card" href="materials-qcm/"><strong>Materials Science – practice QCMs</strong><span>10 versions of 20 questions, with course slides</span></a>
-<a class="card" href="qcm/"><strong>Sample QCM</strong><span>A short sample quiz</span></a>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#3B1458">
+<title>QCM practice</title>
+<link rel="stylesheet" href="_shared/theme.css">
+</head><body>
+<header class="hero"><div class="in">
+  <h1>QCM practice</h1>
+  <p>Practice quizzes for the MS2 courses. Pick a quiz, answer, and see your score out of 20.</p>
+  <div class="meta"><span id="player"></span></div>
+</div></header>
+<main>
+<a class="card" style="--i:0" href="materials-qcm/"><div class="ic">⚛</div><div><strong>Materials Science – practice QCMs</strong><span>10 versions of 20 questions, with course slides</span></div><div class="go">→</div></a>
+<div class="card orange" id="board" style="--i:1"></div>
 </main>
 <script src="_shared/player.js"></script>
 <script>
@@ -24,19 +18,19 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const fmt = iso => new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 function board() {
   const all = Player.scores(), el = document.getElementById("board");
-  if (!all.length) { el.innerHTML = `<h2>My scores</h2><p class="muted">No scores yet. Take a quiz and your results will show up here. Scores are kept in this browser only.</p>`; return; }
+  if (!all.length) { el.innerHTML = `<h2>My scores</h2><p class="muted" style="margin:0">No scores yet. Take a quiz and your results will show up here. Scores are kept in this browser only.</p>`; return; }
   const best = {};
   for (const a of all) { const k = a.quiz + " / " + a.version; best[k] ??= { quiz: a.quiz, version: a.version, top: 0, n: 0 }; best[k].n++; best[k].top = Math.max(best[k].top, a.score20); }
   const rows = Object.values(best).sort((a, b) => a.quiz.localeCompare(b.quiz) || a.version.localeCompare(b.version, undefined, { numeric: true }));
   const mats = rows.filter(r => r.quiz === "Materials Science QCM");
   const avg = mats.length ? Math.round(mats.reduce((x, r) => x + r.top, 0) / mats.length * 10) / 10 : null;
   el.innerHTML = `<h2>My scores</h2>
-  ${avg !== null ? `<p>Materials Science: average of your best scores <strong>${avg} / 20</strong> over ${mats.length} of 10 versions.</p>` : ""}
+  ${avg !== null ? `<div class="stat"><div><b>${avg}</b><span>average best / 20</span></div><div><b>${mats.length} / 10</b><span>versions done</span></div><div><b>${all.length}</b><span>attempts</span></div></div>` : ""}
   <table><tr><th>Quiz</th><th>Version</th><th class="n">Best /20</th><th class="n">Attempts</th></tr>
   ${rows.map(r => `<tr><td>${esc(r.quiz)}</td><td>${esc(r.version)}</td><td class="n"><strong>${r.top}</strong></td><td class="n">${r.n}</td></tr>`).join("")}</table>
-  <h3>Latest results</h3><table>
+  <h3 style="font-size:1rem;margin:18px 0 6px">Latest results</h3><table>
   ${all.slice(-8).reverse().map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.version)}</td><td class="n"><strong>${a.score20}</strong> / 20</td><td class="n muted">${fmt(a.date)}</td></tr>`).join("")}</table>
-  <p class="muted">Scores are kept in this browser only (there is no shared leaderboard on this site). <a href="#" id="reset">Clear my scores</a></p>`;
+  <p class="muted" style="margin:12px 0 0">Scores are kept in this browser only (there is no shared leaderboard on this site). <a href="#" id="reset">Clear my scores</a></p>`;
   document.getElementById("reset").onclick = e => { e.preventDefault(); if (confirm("Delete all scores saved in this browser?")) { localStorage.removeItem("site-scores"); Object.keys(localStorage).filter(k => k.startsWith("mqcm2-best-")).forEach(k => localStorage.removeItem(k)); board(); } };
 }
 board();
