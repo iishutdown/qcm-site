@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#3B1458">
 <title>Materials Science – practice QCMs</title>
 <link rel="stylesheet" href="../_shared/theme.css">
+<style>
+.qnav{display:flex;gap:10px;justify-content:space-between;margin:14px 0;flex-wrap:wrap} .qnav .btn[disabled]{opacity:.4;pointer-events:none}
+.qgrid-card{padding:16px 18px} .qgrid-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem} .qgrid-h span{color:var(--muted)}
+.qgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.qgrid button{aspect-ratio:1;border:2px solid #E6D8E3;background:#fff;border-radius:8px;font:inherit;font-size:.85rem;font-weight:bold;color:var(--purple);cursor:pointer;padding:0}
+.qgrid button.r{background:var(--okbg);border-color:var(--ok);color:var(--ok)} .qgrid button.w{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.qgrid button.cur{outline:3px solid var(--orange);outline-offset:1px}
+.qgrid-l{margin-top:10px;font-size:.78rem;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap} .qgrid-l i{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid #E6D8E3;margin-left:6px}
+.qgrid-l i.r{background:var(--okbg);border-color:var(--ok)} .qgrid-l i.w{background:var(--badbg);border-color:var(--bad)}
+</style>
 </head>
 <body>
 <header class="hero"><div class="in" id="hero"></div></header>
@@ -70,18 +80,35 @@ function render() {
       return `<button class="opt ${cls}" style="--i:${j}" ${done ? "disabled" : ""} onclick="pick(${j})"><b>${L[j]}</b><span>${esc(c)}</span></button>`;
     }).join("")}
     ${done ? feedback(q, a) : ""}
-  </div>`;
+  </div>
+  ${navBar()}`;
 }
 
+function navBar() {
+  const { qs, k, answers } = state, left = qs.filter((_, j) => answers[j] === undefined).length;
+  const last = k === qs.length - 1;
+  return `<div class="qnav">
+    <button class="btn light" ${k === 0 ? "disabled" : ""} onclick="go(${k - 1})">← Previous</button>
+    ${left === 0 ? `<button class="btn" onclick="results()">See my score</button>` : ""}
+    ${!last ? `<button class="btn ${answers[k] === undefined ? "light" : ""}" onclick="go(${k + 1})">${answers[k] === undefined ? "Skip →" : "Next →"}</button>` : ""}
+  </div>
+  <div class="card qgrid-card"><div class="qgrid-h"><b>Questions</b><span>${qs.length - left} / ${qs.length} answered${left ? ` · answer all to see your score` : ""}</span></div>
+  <div class="qgrid">${qs.map((q2, j) => {
+    const x = answers[j], cls = x === undefined ? "" : x === q2.answer ? "r" : "w";
+    return `<button class="${cls} ${j === k ? "cur" : ""}" onclick="go(${j})" title="Question ${j + 1}">${j + 1}</button>`;
+  }).join("")}</div>
+  <div class="qgrid-l"><i class="r"></i> right <i class="w"></i> wrong <i></i> not answered</div></div>`;
+}
+function go(j) { if (j < 0 || j >= state.qs.length) return; state.k = j; render(); scrollTo(0, 0); }
+
 function feedback(q, a) {
-  const ok = a === q.answer, last = state.k === state.qs.length - 1;
+  const ok = a === q.answer;
   return `<div class="verdict ${ok ? "ok" : "ko"}">${ok ? "✓ Correct!" : "✗ Wrong. The answer is " + L[q.answer] + "."}</div>
   <div class="expl">${esc(q.explanation)}
     <div class="where">📍 In your course: <strong>${esc(q.where)}</strong></div>
     ${q.ext ? `<div class="ext">📚 Outside source: ${esc(q.ext)}</div>` : ""}
     <div class="shot" onclick="zoom('${q.image}')"><img src="${q.image}" alt="Course page" loading="lazy"><small>${esc(q.where)} (tap to enlarge)</small></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="next()">${last ? "See my score" : "Next question →"}</button></div>`;
+  </div>`;
 }
 
 function pick(j) {
@@ -90,7 +117,7 @@ function pick(j) {
   render();
   const v = document.querySelector(".verdict"); if (v) v.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-function next() { if (state.k < state.qs.length - 1) { state.k++; render(); } else results(); }
+function next() { const n = state.qs.findIndex((_, j) => j > state.k && state.answers[j] === undefined); const f = state.qs.findIndex((_, j) => state.answers[j] === undefined); if (n >= 0) go(n); else if (f >= 0) go(f); else results(); }
 function zoom(src) { const lb = document.getElementById("lightbox"); lb.querySelector("img").src = src; lb.style.display = "flex"; }
 
 function confetti() {
@@ -110,6 +137,7 @@ function confetti() {
 
 function results() {
   const { qs, answers, v } = state;
+  if (qs.some((_, j) => answers[j] === undefined)) return;
   const s = answers.filter((x, j) => x === qs[j].answer).length, s20 = to20(s, qs.length);
   const b = best(v); if (!b || s20 > b.s20) localStorage.setItem("mqcm2-best-" + v, JSON.stringify({ s20 }));
   const per = {};
