@@ -110,7 +110,7 @@ window.QCM_VERSIONS = [
     "question": "Use the network diagram. Which activities must be finished before D can start?",
     "choices": [
      "E",
-     "A, F",
+     "A, E",
      "A, B",
      "A only"
     ],
@@ -141,70 +141,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. Activity G takes 2 more days than planned. What is the new project completion time?",
+    "question": "The critical path is A–C–E–G (32 days). Activity A takes 4 more days than planned. What is the new project completion time?",
     "choices": [
-     "34 days",
+     "36 days",
      "32 days",
-     "33 days",
-     "36 days"
+     "35 days",
+     "40 days"
     ],
     "answer": 0,
-    "explanation": "G is on the critical path (A–C–E–G), so its slack is 0: every day of delay moves the project end. 32 + 2 = 34 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 32 + 4 = 36 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>9</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>9</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>6</td></tr><tr><td><b>E</b></td><td>B, C, D</td><td class='n'>6</td></tr><tr><td><b>F</b></td><td>A, B</td><td class='n'>9</td></tr><tr><td><b>G</b></td><td>C, E</td><td class='n'>8</td></tr></table>",
+    "data": "",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>5</td><td class='n'>12</td><td class='n'>5</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>6</td><td class='n'>7</td><td class='n'>13</td><td class='n'>12</td><td class='n'>18</td><td class='n'>5</td><td class='n'>5</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>6</td><td class='n'>18</td><td class='n'>24</td><td class='n'>18</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>23</td><td class='n'>32</td><td class='n'>14</td><td class='n'>14</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>24</td><td class='n'>32</td><td class='n'>24</td><td class='n'>32</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 32 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
-     "20 days",
-     "21 days",
+     "13 days",
      "37 days",
+     "35 days",
      "22 days"
     ],
     "answer": 3,
-    "explanation": "The completion time is the length of the longest path, A–F–G = 22 days (max EF at the finish). Adding all durations (37) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only E, G end at the Finish: max = 22 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>9 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>3 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>9 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>3 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of E (ends at Finish) = 13</li><li>EF of G (ends at Finish) = 22</li><li>EF of A = 9</li><li>EF of B = 7</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>2</td><td class='n'>9</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>17</td><td class='n'>19</td><td class='n'>10</td><td class='n'>1</td></tr><tr class=''><td><b>D</b></td><td class='n'>3</td><td class='n'>7</td><td class='n'>10</td><td class='n'>12</td><td class='n'>15</td><td class='n'>5</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>10</td><td class='n'>13</td><td class='n'>19</td><td class='n'>22</td><td class='n'>9</td><td class='n'>9</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>6</td><td class='n'>9</td><td class='n'>15</td><td class='n'>9</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>7</td><td class='n'>15</td><td class='n'>22</td><td class='n'>15</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity G?",
+    "question": "Activity F needs A, B. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "24",
-     "17",
-     "16",
-     "8"
+     "11",
+     "9",
+     "8",
+     "3"
     ],
     "answer": 2,
-    "explanation": "G needs B, E, which finish at B: 8, E: 16. ES = the MAXIMUM of the predecessors' EF = 16 (G must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(3, 8) = 8.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>3</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>3</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>6</td></tr><tr><td><b>E</b></td><td>B, C, D</td><td class='n'>2</td></tr><tr><td><b>F</b></td><td>A, B</td><td class='n'>3</td></tr><tr><td><b>G</b></td><td>B, E</td><td class='n'>8</td></tr><tr><td><b>H</b></td><td>C, E, F</td><td class='n'>4</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of A = 3</li><li>EF of B = 8</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>5</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>3</td><td class='n'>6</td><td class='n'>11</td><td class='n'>14</td><td class='n'>8</td><td class='n'>8</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>8</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>2</td><td class='n'>14</td><td class='n'>16</td><td class='n'>14</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>3</td><td class='n'>8</td><td class='n'>11</td><td class='n'>17</td><td class='n'>20</td><td class='n'>9</td><td class='n'>5</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>16</td><td class='n'>24</td><td class='n'>16</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>4</td><td class='n'>16</td><td class='n'>20</td><td class='n'>20</td><td class='n'>24</td><td class='n'>4</td><td class='n'>4</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity E?",
+    "question": "Activity F needs A, D. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "19",
+     "18",
      "13",
-     "9",
+     "5",
      "20"
     ],
     "answer": 1,
-    "explanation": "E needs C, D, which finish at C: 9, D: 13. ES = the MAXIMUM of the predecessors' EF = 13 (E must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(5, 13) = 13.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>C, D</td><td class='n'>6</td></tr><tr><td><b>F</b></td><td>A, D</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>F</td><td class='n'>6</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of A = 5</li><li>EF of D = 13</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>8</td><td class='n'>13</td><td class='n'>8</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>16</td><td class='n'>20</td><td class='n'>11</td><td class='n'>4</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>5</td><td class='n'>13</td><td class='n'>5</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>20</td><td class='n'>26</td><td class='n'>7</td><td class='n'>7</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>13</td><td class='n'>20</td><td class='n'>13</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>20</td><td class='n'>26</td><td class='n'>20</td><td class='n'>26</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 26 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -226,36 +226,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. Activity G is delayed by 8 days. What is the new project completion time?",
+    "question": "The project lasts 24 days and activity D has a total float of 6 days. D is delayed by 5 days. What is the new project completion time?",
     "choices": [
+     "25 days",
+     "29 days",
      "30 days",
-     "24 days",
-     "32 days",
-     "26 days"
+     "24 days"
     ],
     "answer": 3,
-    "explanation": "G has a total float of 6 days. A delay of 8 days uses the float and pushes the end by 8 − 6 = 2 days: 24 → 26 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. The delay (5) is within the float (6): the end does not move. New duration: 24 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>8</td></tr><tr><td><b>D</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>E</b></td><td>C</td><td class='n'>3</td></tr><tr><td><b>F</b></td><td>B, D, E</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>C</td><td class='n'>4</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>Project duration = 24 days</li><li>Total float of D = 6 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>6</td><td class='n'>11</td><td class='n'>6</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>6</td><td class='n'>5</td><td class='n'>11</td><td class='n'>11</td><td class='n'>17</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>3</td><td class='n'>14</td><td class='n'>17</td><td class='n'>14</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>17</td><td class='n'>24</td><td class='n'>17</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>4</td><td class='n'>14</td><td class='n'>18</td><td class='n'>20</td><td class='n'>24</td><td class='n'>6</td><td class='n'>6</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the total float (slack) of activity B?",
+    "question": "For activity E, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
+     "0 days",
      "7 days",
-     "11 days",
-     "4 days",
-     "0 days"
+     "9 days",
+     "16 days"
     ],
     "answer": 2,
-    "explanation": "B: ES = 0, EF = 7, LS = 4, LF = 11. Total float = LS − ES = 4 − 0 = 4 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 16 − 7 = 9 (or LF − EF = 23 − 14, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>5</td></tr><tr><td><b>D</b></td><td>A, B, C</td><td class='n'>7</td></tr><tr><td><b>E</b></td><td>B</td><td class='n'>7</td></tr><tr><td><b>F</b></td><td>D</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>E: ES = 7, EF = 14, LS = 16, LF = 23</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>5</td><td class='n'>6</td><td class='n'>11</td><td class='n'>6</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>11</td><td class='n'>18</td><td class='n'>11</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>7</td><td class='n'>7</td><td class='n'>14</td><td class='n'>16</td><td class='n'>23</td><td class='n'>9</td><td class='n'>9</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>18</td><td class='n'>23</td><td class='n'>18</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -277,7 +277,7 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the schedule variance SV = EV − PV today?",
+    "question": "Using the values below, what is the schedule variance (SV)?",
     "choices": [
      "-42.5 k€",
      "-33 k€",
@@ -289,12 +289,12 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>60</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T2</b></td><td class='n'>30</td><td class='n'>50 %</td><td class='n'>25 %</td><td class='n'>8</td></tr><tr><td><b>T3</b></td><td class='n'>80</td><td class='n'>25 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T4</b></td><td class='n'>60</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>54</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>95 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>52.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>62 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T2</td><td class='n'>15</td><td class='n'>7.5</td><td class='n'>8</td></tr><tr><td>T3</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T4</td><td class='n'>60</td><td class='n'>45</td><td class='n'>54</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>95</b></td><td class='n'><b>52.5</b></td><td class='n'><b>62</b></td></tr></table><div class='cap'>SV = EV − PV = -42.5 k€, CV = EV − AC = -9.5 k€, SPI = EV/PV = 0.55, CPI = EV/AC = 0.85.</div>"
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the schedule variance SV = EV − PV today?",
+    "question": "Using the values below, what is the schedule variance (SV)?",
     "choices": [
      "-2.5 k€",
      "-14 k€",
@@ -306,7 +306,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>40</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>44</td></tr><tr><td><b>T2</b></td><td class='n'>50</td><td class='n'>75 %</td><td class='n'>100 %</td><td class='n'>50</td></tr><tr><td><b>T3</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>60</td></tr><tr><td><b>T4</b></td><td class='n'>20</td><td class='n'>50 %</td><td class='n'>0 %</td><td class='n'>0</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>137.5 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>140 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>154 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>40</td><td class='n'>40</td><td class='n'>44</td></tr><tr><td>T2</td><td class='n'>37.5</td><td class='n'>50</td><td class='n'>50</td></tr><tr><td>T3</td><td class='n'>50</td><td class='n'>50</td><td class='n'>60</td></tr><tr><td>T4</td><td class='n'>10</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>137.5</b></td><td class='n'><b>140</b></td><td class='n'><b>154</b></td></tr></table><div class='cap'>SV = EV − PV = +2.5 k€, CV = EV − AC = -14 k€, SPI = EV/PV = 1.02, CPI = EV/AC = 0.91.</div>"
    },
    {
@@ -452,15 +452,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before F can start?",
+    "question": "Use the network diagram. Which activities must be finished before E can start?",
     "choices": [
-     "None, it can start at once",
-     "A, C",
-     "C only",
-     "C, E"
+     "F",
+     "A, F",
+     "A only",
+     "A, B"
     ],
     "answer": 3,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into F come from C, E: all of them must be finished before F starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into E come from A, B: all of them must be finished before E starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -486,66 +486,66 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the earliest start (ES) of activity G?",
+    "question": "Activity D needs A, B. Their earliest finish times are given. What is the earliest start (ES) of D?",
     "choices": [
-     "15",
-     "14",
-     "21",
-     "8"
+     "13",
+     "7",
+     "12",
+     "5"
     ],
     "answer": 1,
-    "explanation": "G needs C, E, which finish at C: 8, E: 14. ES = the MAXIMUM of the predecessors' EF = 14 (G must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because D must wait for all of them: max(7, 5) = 7.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of A = 7</li><li>EF of B = 5</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>1</td><td class='n'>6</td><td class='n'>1</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>12</td><td class='n'>15</td><td class='n'>7</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>6</td><td class='n'>7</td><td class='n'>13</td><td class='n'>7</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>5</td><td class='n'>14</td><td class='n'>6</td><td class='n'>15</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>13</td><td class='n'>22</td><td class='n'>13</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>7</td><td class='n'>14</td><td class='n'>21</td><td class='n'>15</td><td class='n'>22</td><td class='n'>1</td><td class='n'>1</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the latest start (LS) of activity A?",
+    "question": "Activity C (6 days) is followed by E, F, whose latest starts are given. What is the latest start (LS) of C?",
     "choices": [
-     "1",
      "3",
-     "2",
-     "0"
+     "9",
+     "5",
+     "15"
     ],
     "answer": 0,
-    "explanation": "Backward pass: A is followed by C, D with LS C: 3, D: 4. LF(A) = the MINIMUM = 3, so LS = LF − t = 3 − 2 = 1.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 9, then LS = LF − t = 9 − 6 = 3.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>2 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>2 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>LS of E = 9</li><li>LS of F = 11</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>1</td><td class='n'>3</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>6</td><td class='n'>2</td><td class='n'>8</td><td class='n'>3</td><td class='n'>9</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>5</td><td class='n'>4</td><td class='n'>9</td><td class='n'>4</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>7</td><td class='n'>8</td><td class='n'>15</td><td class='n'>11</td><td class='n'>18</td><td class='n'>3</td><td class='n'>3</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 18 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the latest start (LS) of activity D?",
+    "question": "Activity B (6 days) is followed by C, D, E, F, whose latest starts are given. What is the latest start (LS) of B?",
     "choices": [
-     "8",
-     "15",
-     "7",
-     "6"
+     "6",
+     "11",
+     "12",
+     "0"
     ],
     "answer": 3,
-    "explanation": "Backward pass: D is followed by E, G with LS E: 8, G: 17. LF(D) = the MINIMUM = 8, so LS = LF − t = 8 − 2 = 6.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 6, then LS = LF − t = 6 − 6 = 0.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>2</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, B, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>B, E</td><td class='n'>4</td></tr><tr><td><b>G</b></td><td>C, D</td><td class='n'>2</td></tr><tr><td><b>H</b></td><td>A, G</td><td class='n'>2</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>LS of C = 13</li><li>LS of D = 6</li><li>LS of E = 8</li><li>LS of F = 17</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>4</td><td class='n'>4</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>6</td><td class='n'>10</td><td class='n'>13</td><td class='n'>17</td><td class='n'>7</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>2</td><td class='n'>6</td><td class='n'>8</td><td class='n'>6</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>8</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>4</td><td class='n'>17</td><td class='n'>21</td><td class='n'>17</td><td class='n'>21</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>17</td><td class='n'>19</td><td class='n'>7</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>19</td><td class='n'>21</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 21 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Activity B takes 2 more days than planned. What is the new project completion time?",
+    "question": "The critical path is B–D–F (24 days). Activity D takes 1 more days than planned. What is the new project completion time?",
     "choices": [
      "24 days",
-     "28 days",
-     "26 days",
-     "25 days"
+     "27 days",
+     "25 days",
+     "26 days"
     ],
     "answer": 2,
-    "explanation": "B is on the critical path (B–D–F), so its slack is 0: every day of delay moves the project end. 24 + 2 = 26 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 24 + 1 = 25 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
@@ -571,36 +571,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the free float of activity C?",
+    "question": "Activity B finishes at the earliest at 4 (EF). The earliest starts of its successors are given. What is the free float of B?",
     "choices": [
      "0 days",
-     "12 days",
-     "3 days",
-     "11 days"
+     "1 day",
+     "2 days",
+     "5 days"
     ],
     "answer": 0,
-    "explanation": "Free float = ES(successor) − EF(current). C finishes at 7 at the earliest and its successors D, F start at 7 at the earliest: free float = 7 − 7 = 0. Its total float is 11: free float can never be more than total float.",
+    "explanation": "Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: 4 − 4 = 0. (Its total float is 5: free float is never more than total float.)",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>ES of C = 4</li><li>ES of E = 9</li><li>EF of B = 4</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>5</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>4</td><td class='n'>7</td><td class='n'>15</td><td class='n'>18</td><td class='n'>11</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>25</td><td class='n'>27</td><td class='n'>18</td><td class='n'>18</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>18</td><td class='n'>27</td><td class='n'>18</td><td class='n'>27</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 27 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the total float (slack) of activity C?",
+    "question": "For activity F, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
      "7 days",
+     "10 days",
      "0 days",
-     "6 days",
-     "1 day"
+     "3 days"
     ],
     "answer": 3,
-    "explanation": "C: ES = 2, EF = 8, LS = 3, LF = 9. Total float = LS − ES = 3 − 2 = 1 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 11 − 8 = 3 (or LF − EF = 18 − 15, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>2 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>2 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>F: ES = 8, EF = 15, LS = 11, LF = 18</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>1</td><td class='n'>3</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>6</td><td class='n'>2</td><td class='n'>8</td><td class='n'>3</td><td class='n'>9</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>5</td><td class='n'>4</td><td class='n'>9</td><td class='n'>4</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>7</td><td class='n'>8</td><td class='n'>15</td><td class='n'>11</td><td class='n'>18</td><td class='n'>3</td><td class='n'>3</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 18 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -622,7 +622,7 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the schedule performance index SPI = EV / PV?",
+    "question": "Using the values below, what is the schedule performance index (SPI)?",
     "choices": [
      "1.25",
      "0.25",
@@ -634,12 +634,12 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>10</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T2</b></td><td class='n'>40</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T3</b></td><td class='n'>40</td><td class='n'>25 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T4</b></td><td class='n'>40</td><td class='n'>75 %</td><td class='n'>25 %</td><td class='n'>8</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>40 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>10 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>8 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T2</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T3</td><td class='n'>10</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T4</td><td class='n'>30</td><td class='n'>10</td><td class='n'>8</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>40</b></td><td class='n'><b>10</b></td><td class='n'><b>8</b></td></tr></table><div class='cap'>SV = EV − PV = -30 k€, CV = EV − AC = +2 k€, SPI = EV/PV = 0.25, CPI = EV/AC = 1.25.</div>"
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the cost performance index CPI = EV / AC?",
+    "question": "Using the values below, what is the cost performance index (CPI)?",
     "choices": [
      "0.89",
      "0.85",
@@ -651,7 +651,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>47</td></tr><tr><td><b>T2</b></td><td class='n'>80</td><td class='n'>50 %</td><td class='n'>75 %</td><td class='n'>72</td></tr><tr><td><b>T3</b></td><td class='n'>50</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T4</b></td><td class='n'>80</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>80</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>170 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>177.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>199 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>50</td><td class='n'>37.5</td><td class='n'>47</td></tr><tr><td>T2</td><td class='n'>40</td><td class='n'>60</td><td class='n'>72</td></tr><tr><td>T3</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T4</td><td class='n'>80</td><td class='n'>80</td><td class='n'>80</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>170</b></td><td class='n'><b>177.5</b></td><td class='n'><b>199</b></td></tr></table><div class='cap'>SV = EV − PV = +7.5 k€, CV = EV − AC = -21.5 k€, SPI = EV/PV = 1.04, CPI = EV/AC = 0.89.</div>"
    },
    {
@@ -797,15 +797,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before D can start?",
+    "question": "Use the network diagram. Which activities must be finished before G can start?",
     "choices": [
-     "A, B",
-     "A, E",
-     "A only",
-     "F"
+     "C, E",
+     "B, C",
+     "C only",
+     "None, it can start at once"
     ],
     "answer": 0,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into D come from A, B: all of them must be finished before D starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into G come from C, E: all of them must be finished before G starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -831,70 +831,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the earliest start (ES) of activity E?",
+    "question": "Activity F needs A, B. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "14",
+     "10",
      "4",
      "6",
-     "10"
+     "9"
     ],
     "answer": 2,
-    "explanation": "E needs A, B, which finish at A: 4, B: 6. ES = the MAXIMUM of the predecessors' EF = 6 (E must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(4, 6) = 6.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>D</text><text x='339.0' y='101.0' class='t2'>5 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>3 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>D</text><text x='339.0' y='101.0' class='t2'>5 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>3 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of A = 4</li><li>EF of B = 6</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>2</td><td class='n'>6</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>6</td><td class='n'>4</td><td class='n'>10</td><td class='n'>11</td><td class='n'>17</td><td class='n'>7</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>10</td><td class='n'>15</td><td class='n'>17</td><td class='n'>22</td><td class='n'>7</td><td class='n'>7</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>3</td><td class='n'>6</td><td class='n'>9</td><td class='n'>11</td><td class='n'>14</td><td class='n'>5</td><td class='n'>5</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>14</td><td class='n'>22</td><td class='n'>14</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the latest start (LS) of activity B?",
+    "question": "Activity B (5 days) is followed by C, D, E, whose latest starts are given. What is the latest start (LS) of B?",
     "choices": [
-     "0",
+     "11",
      "1",
      "7",
      "6"
     ],
     "answer": 1,
-    "explanation": "Backward pass: B is followed by C, D, E with LS C: 12, D: 7, E: 6. LF(B) = the MINIMUM = 6, so LS = LF − t = 6 − 5 = 1.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 6, then LS = LF − t = 6 − 5 = 1.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>LS of C = 12</li><li>LS of D = 7</li><li>LS of E = 6</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>1</td><td class='n'>6</td><td class='n'>1</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>12</td><td class='n'>15</td><td class='n'>7</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>6</td><td class='n'>7</td><td class='n'>13</td><td class='n'>7</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>5</td><td class='n'>14</td><td class='n'>6</td><td class='n'>15</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>13</td><td class='n'>22</td><td class='n'>13</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>7</td><td class='n'>14</td><td class='n'>21</td><td class='n'>15</td><td class='n'>22</td><td class='n'>1</td><td class='n'>1</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
      "A–E–F",
-     "B–C–D",
      "B–C–F",
-     "B–E–F"
+     "B–E–F",
+     "B–C–D"
     ],
     "answer": 0,
-    "explanation": "Path lengths: A–E–F = 27; B–E–F = 22; B–C–F = 16; B–C–D = 9. The critical path is the longest one (27 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (A–E–F = 27 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>B–C–D : 9 days</li><li>A–E–F : 27 days</li><li>B–C–F : 16 days</li><li>B–E–F : 22 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>5</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>4</td><td class='n'>7</td><td class='n'>15</td><td class='n'>18</td><td class='n'>11</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>25</td><td class='n'>27</td><td class='n'>18</td><td class='n'>18</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>18</td><td class='n'>27</td><td class='n'>18</td><td class='n'>27</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 27 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
-     "22 days",
-     "26 days",
+     "9 days",
+     "28 days",
      "36 days",
      "27 days"
     ],
     "answer": 3,
-    "explanation": "The completion time is the length of the longest path, A–E–F = 27 days (max EF at the finish). Adding all durations (36) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only D, F end at the Finish: max = 27 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>9 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>D</text><text x='339.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>9 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of D (ends at Finish) = 9</li><li>EF of F (ends at Finish) = 27</li><li>EF of A = 9</li><li>EF of B = 4</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>5</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>4</td><td class='n'>7</td><td class='n'>15</td><td class='n'>18</td><td class='n'>11</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>25</td><td class='n'>27</td><td class='n'>18</td><td class='n'>18</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>9</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>18</td><td class='n'>27</td><td class='n'>18</td><td class='n'>27</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 27 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -916,19 +916,19 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the total float (slack) of activity E?",
+    "question": "For activity E, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
-     "11 days",
-     "3 days",
      "8 days",
-     "0 days"
+     "3 days",
+     "0 days",
+     "11 days"
     ],
     "answer": 1,
-    "explanation": "E: ES = 8, EF = 16, LS = 11, LF = 19. Total float = LS − ES = 11 − 8 = 3 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 11 − 8 = 3 (or LF − EF = 19 − 16, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>E: ES = 8, EF = 16, LS = 11, LF = 19</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>2</td><td class='n'>5</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>3</td><td class='n'>7</td><td class='n'>7</td><td class='n'>11</td><td class='n'>4</td><td class='n'>1</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>6</td><td class='n'>11</td><td class='n'>3</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>8</td><td class='n'>8</td><td class='n'>16</td><td class='n'>11</td><td class='n'>19</td><td class='n'>3</td><td class='n'>3</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>5</td><td class='n'>13</td><td class='n'>5</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>13</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1176,70 +1176,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
+     "A–F–G",
      "A–E–G",
      "B–F–G",
-     "A–C–D",
      "B–E–G"
     ],
     "answer": 3,
-    "explanation": "Path lengths: B–E–G = 22; A–E–G = 20; B–F–G = 17; A–C–D = 15; A–F–G = 15. The critical path is the longest one (22 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (B–E–G = 22 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>D</text><text x='339.0' y='101.0' class='t2'>5 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>3 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>6 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>D</text><text x='339.0' y='101.0' class='t2'>5 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>E</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>3 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>A–C–D : 15 days</li><li>A–E–G : 20 days</li><li>B–F–G : 17 days</li><li>B–E–G : 22 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>2</td><td class='n'>6</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>6</td><td class='n'>4</td><td class='n'>10</td><td class='n'>11</td><td class='n'>17</td><td class='n'>7</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>10</td><td class='n'>15</td><td class='n'>17</td><td class='n'>22</td><td class='n'>7</td><td class='n'>7</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>3</td><td class='n'>6</td><td class='n'>9</td><td class='n'>11</td><td class='n'>14</td><td class='n'>5</td><td class='n'>5</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>14</td><td class='n'>22</td><td class='n'>14</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
-     "A–D–F–G",
      "B–E–F–G",
+     "A–C–F–G",
      "B–D–F–G",
-     "A–C–F–G"
+     "A–D–F–G"
     ],
     "answer": 2,
-    "explanation": "Path lengths: B–D–F–G = 28; B–E–F–G = 27; A–D–F–G = 23; A–C–F–G = 18. The critical path is the longest one (28 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (B–D–F–G = 28 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 578 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='558' cy='129.0' r='13' class='se'/><text x='558' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>3 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>8 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>G</text><text x='451.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 578 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='558' cy='129.0' r='13' class='se'/><text x='558' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>3 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>8 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>G</text><text x='451.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>B–E–F–G : 27 days</li><li>A–C–F–G : 18 days</li><li>A–D–F–G : 23 days</li><li>B–D–F–G : 28 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>5</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>3</td><td class='n'>5</td><td class='n'>13</td><td class='n'>15</td><td class='n'>10</td><td class='n'>10</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>8</td><td class='n'>15</td><td class='n'>8</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>9</td><td class='n'>15</td><td class='n'>1</td><td class='n'>1</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>15</td><td class='n'>20</td><td class='n'>15</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>20</td><td class='n'>28</td><td class='n'>20</td><td class='n'>28</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 28 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the latest start (LS) of activity B?",
+    "question": "Activity C (7 days) is followed by E, F, whose latest starts are given. What is the latest start (LS) of C?",
     "choices": [
-     "1",
-     "0",
-     "2",
-     "4"
+     "11",
+     "4",
+     "18",
+     "6"
     ],
     "answer": 1,
-    "explanation": "Backward pass: B is followed by C, D with LS C: 4, D: 8. LF(B) = the MINIMUM = 4, so LS = LF − t = 4 − 4 = 0.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 11, then LS = LF − t = 11 − 7 = 4.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>LS of E = 13</li><li>LS of F = 11</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>4</td><td class='n'>8</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>3</td><td class='n'>4</td><td class='n'>7</td><td class='n'>8</td><td class='n'>11</td><td class='n'>4</td><td class='n'>4</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>11</td><td class='n'>14</td><td class='n'>13</td><td class='n'>16</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>11</td><td class='n'>16</td><td class='n'>11</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 16 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity D?",
+    "question": "Activity D needs A, B, C. Their earliest finish times are given. What is the earliest start (ES) of D?",
     "choices": [
      "11",
-     "18",
      "24",
+     "18",
      "6"
     ],
     "answer": 0,
-    "explanation": "D needs A, B, C, which finish at A: 6, B: 7, C: 11. ES = the MAXIMUM of the predecessors' EF = 11 (D must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because D must wait for all of them: max(6, 7, 11) = 11.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>5</td></tr><tr><td><b>D</b></td><td>A, B, C</td><td class='n'>7</td></tr><tr><td><b>E</b></td><td>B</td><td class='n'>7</td></tr><tr><td><b>F</b></td><td>D</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of A = 6</li><li>EF of B = 7</li><li>EF of C = 11</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>5</td><td class='n'>6</td><td class='n'>11</td><td class='n'>6</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>11</td><td class='n'>18</td><td class='n'>11</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>7</td><td class='n'>7</td><td class='n'>14</td><td class='n'>16</td><td class='n'>23</td><td class='n'>9</td><td class='n'>9</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>18</td><td class='n'>23</td><td class='n'>18</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1261,36 +1261,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the free float of activity A?",
+    "question": "Activity C finishes at the earliest at 9 (EF). The earliest starts of its successors are given. What is the free float of C?",
     "choices": [
-     "9 days",
-     "5 days",
      "0 days",
-     "8 days"
+     "5 days",
+     "4 days",
+     "11 days"
     ],
     "answer": 2,
-    "explanation": "Free float = ES(successor) − EF(current). A finishes at 5 at the earliest and its successors C, F start at 5 at the earliest: free float = 5 − 5 = 0. Its total float is 8: free float can never be more than total float.",
+    "explanation": "Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: 13 − 9 = 4. (Its total float is 11: free float is never more than total float.)",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>C, D</td><td class='n'>6</td></tr><tr><td><b>F</b></td><td>A, D</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>F</td><td class='n'>6</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>ES of E = 13</li><li>EF of C = 9</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>8</td><td class='n'>13</td><td class='n'>8</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>16</td><td class='n'>20</td><td class='n'>11</td><td class='n'>4</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>5</td><td class='n'>13</td><td class='n'>5</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>20</td><td class='n'>26</td><td class='n'>7</td><td class='n'>7</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>13</td><td class='n'>20</td><td class='n'>13</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>20</td><td class='n'>26</td><td class='n'>20</td><td class='n'>26</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 26 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the free float of activity E?",
+    "question": "Activity E finishes at the earliest at 14 (EF). The earliest starts of its successors are given. What is the free float of E?",
     "choices": [
-     "9 days",
+     "3 days",
      "0 days",
-     "1 days",
+     "1 day",
      "2 days"
     ],
     "answer": 1,
-    "explanation": "Free float = ES(successor) − EF(current). E finishes at 14 at the earliest and its successor G starts at 14 at the earliest: free float = 14 − 14 = 0. Its total float is 1: free float can never be more than total float.",
+    "explanation": "Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: 14 − 14 = 0. (Its total float is 1: free float is never more than total float.)",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>7 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>5 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>6 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>9 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>9 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>ES of G = 14</li><li>EF of E = 14</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>1</td><td class='n'>6</td><td class='n'>1</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>12</td><td class='n'>15</td><td class='n'>7</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>6</td><td class='n'>7</td><td class='n'>13</td><td class='n'>7</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>5</td><td class='n'>14</td><td class='n'>6</td><td class='n'>15</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>9</td><td class='n'>13</td><td class='n'>22</td><td class='n'>13</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>7</td><td class='n'>14</td><td class='n'>21</td><td class='n'>15</td><td class='n'>22</td><td class='n'>1</td><td class='n'>1</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1324,7 +1324,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>50 %</td><td class='n'>28</td></tr><tr><td><b>T2</b></td><td class='n'>60</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>72</td></tr><tr><td><b>T3</b></td><td class='n'>30</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>18</td></tr><tr><td><b>T4</b></td><td class='n'>30</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>140 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>107.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>118 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>50</td><td class='n'>25</td><td class='n'>28</td></tr><tr><td>T2</td><td class='n'>60</td><td class='n'>60</td><td class='n'>72</td></tr><tr><td>T3</td><td class='n'>30</td><td class='n'>22.5</td><td class='n'>18</td></tr><tr><td>T4</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>140</b></td><td class='n'><b>107.5</b></td><td class='n'><b>118</b></td></tr></table><div class='cap'>SV = EV − PV = -32.5 k€, CV = EV − AC = -10.5 k€, SPI = EV/PV = 0.77, CPI = EV/AC = 0.91.</div>"
    },
    {
@@ -1487,15 +1487,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before F can start?",
+    "question": "Use the network diagram. Which activities must be finished before E can start?",
     "choices": [
-     "A only",
-     "G",
-     "A, B",
-     "A, G"
+     "C only",
+     "None, it can start at once",
+     "C, D",
+     "C, G"
     ],
     "answer": 2,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into F come from A, B: all of them must be finished before F starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into E come from C, D: all of them must be finished before E starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -1521,58 +1521,58 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. Activity F takes 3 more days than planned. What is the new project completion time?",
+    "question": "The critical path is A–C–F (19 days). Activity F takes 4 more days than planned. What is the new project completion time?",
     "choices": [
+     "23 days",
+     "27 days",
      "22 days",
-     "25 days",
-     "21 days",
      "19 days"
     ],
     "answer": 0,
-    "explanation": "F is on the critical path (A–C–F), so its slack is 0: every day of delay moves the project end. 19 + 3 = 22 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 19 + 4 = 23 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>5</td></tr></table>",
+    "data": "",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>3</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>8</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>5</td><td class='n'>7</td><td class='n'>8</td><td class='n'>10</td><td class='n'>3</td><td class='n'>1</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>10</td><td class='n'>19</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>14</td><td class='n'>19</td><td class='n'>14</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the earliest start (ES) of activity D?",
+    "question": "Activity F needs C, D, E. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "3",
-     "15",
-     "11",
-     "8"
+     "5",
+     "34",
+     "20",
+     "15"
     ],
     "answer": 3,
-    "explanation": "D needs A, B, which finish at A: 3, B: 8. ES = the MAXIMUM of the predecessors' EF = 8 (D must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(5, 15, 14) = 15.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 578 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='558' cy='129.0' r='13' class='se'/><text x='558' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>3 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>8 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>G</text><text x='451.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 578 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='558' cy='129.0' r='13' class='se'/><text x='558' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>3 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>8 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>G</text><text x='451.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of C = 5</li><li>EF of D = 15</li><li>EF of E = 14</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>5</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>3</td><td class='n'>5</td><td class='n'>13</td><td class='n'>15</td><td class='n'>10</td><td class='n'>10</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>8</td><td class='n'>15</td><td class='n'>8</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>9</td><td class='n'>15</td><td class='n'>1</td><td class='n'>1</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>15</td><td class='n'>20</td><td class='n'>15</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>20</td><td class='n'>28</td><td class='n'>20</td><td class='n'>28</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 28 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
-     "26 days",
      "47 days",
+     "45 days",
      "27 days",
-     "20 days"
+     "18 days"
     ],
     "answer": 2,
-    "explanation": "The completion time is the length of the longest path, A–D–E–F = 27 days (max EF at the finish). Adding all durations (47) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only F, G end at the Finish: max = 27 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>7</td></tr><tr><td><b>D</b></td><td>A</td><td class='n'>9</td></tr><tr><td><b>E</b></td><td>B, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>E</td><td class='n'>3</td></tr><tr><td><b>G</b></td><td>A, C</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of F (ends at Finish) = 27</li><li>EF of G (ends at Finish) = 18</li><li>EF of A = 6</li><li>EF of B = 8</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>7</td><td class='n'>15</td><td class='n'>7</td><td class='n'>7</td></tr><tr class=''><td><b>C</b></td><td class='n'>7</td><td class='n'>6</td><td class='n'>13</td><td class='n'>15</td><td class='n'>22</td><td class='n'>9</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>9</td><td class='n'>6</td><td class='n'>15</td><td class='n'>6</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>15</td><td class='n'>24</td><td class='n'>15</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>3</td><td class='n'>24</td><td class='n'>27</td><td class='n'>24</td><td class='n'>27</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>5</td><td class='n'>13</td><td class='n'>18</td><td class='n'>22</td><td class='n'>27</td><td class='n'>9</td><td class='n'>9</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 27 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. Activity B takes 4 more days than planned. What is the new project completion time?",
+    "question": "The critical path is B–D–E–F (21 days). Activity B takes 4 more days than planned. What is the new project completion time?",
     "choices": [
      "24 days",
      "25 days",
@@ -1580,11 +1580,11 @@ window.QCM_VERSIONS = [
      "21 days"
     ],
     "answer": 1,
-    "explanation": "B is on the critical path (B–D–E–F), so its slack is 0: every day of delay moves the project end. 21 + 4 = 25 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 21 + 4 = 25 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>2</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, B, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>B, E</td><td class='n'>4</td></tr><tr><td><b>G</b></td><td>C, D</td><td class='n'>2</td></tr><tr><td><b>H</b></td><td>A, G</td><td class='n'>2</td></tr></table>",
+    "data": "",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>4</td><td class='n'>4</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>6</td><td class='n'>10</td><td class='n'>13</td><td class='n'>17</td><td class='n'>7</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>2</td><td class='n'>6</td><td class='n'>8</td><td class='n'>6</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>8</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>4</td><td class='n'>17</td><td class='n'>21</td><td class='n'>17</td><td class='n'>21</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>17</td><td class='n'>19</td><td class='n'>7</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>19</td><td class='n'>21</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 21 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1606,36 +1606,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. Activity C is delayed by 11 days. What is the new project completion time?",
+    "question": "The project lasts 24 days and activity F has a total float of 9 days. F is delayed by 8 days. What is the new project completion time?",
     "choices": [
+     "25 days",
      "32 days",
-     "24 days",
-     "35 days",
-     "27 days"
+     "33 days",
+     "24 days"
     ],
     "answer": 3,
-    "explanation": "C has a total float of 8 days. A delay of 11 days uses the float and pushes the end by 11 − 8 = 3 days: 24 → 27 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. The delay (8) is within the float (9): the end does not move. New duration: 24 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>3</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>3</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>6</td></tr><tr><td><b>E</b></td><td>B, C, D</td><td class='n'>2</td></tr><tr><td><b>F</b></td><td>A, B</td><td class='n'>3</td></tr><tr><td><b>G</b></td><td>B, E</td><td class='n'>8</td></tr><tr><td><b>H</b></td><td>C, E, F</td><td class='n'>4</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>Project duration = 24 days</li><li>Total float of F = 9 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>5</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>3</td><td class='n'>6</td><td class='n'>11</td><td class='n'>14</td><td class='n'>8</td><td class='n'>8</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>8</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>2</td><td class='n'>14</td><td class='n'>16</td><td class='n'>14</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>3</td><td class='n'>8</td><td class='n'>11</td><td class='n'>17</td><td class='n'>20</td><td class='n'>9</td><td class='n'>5</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>8</td><td class='n'>16</td><td class='n'>24</td><td class='n'>16</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>4</td><td class='n'>16</td><td class='n'>20</td><td class='n'>20</td><td class='n'>24</td><td class='n'>4</td><td class='n'>4</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. Activity E is delayed by 12 days. What is the new project completion time?",
+    "question": "The project lasts 22 days and activity E has a total float of 9 days. E is delayed by 8 days. What is the new project completion time?",
     "choices": [
-     "34 days",
      "31 days",
-     "25 days",
-     "22 days"
+     "23 days",
+     "22 days",
+     "30 days"
     ],
     "answer": 2,
-    "explanation": "E has a total float of 9 days. A delay of 12 days uses the float and pushes the end by 12 − 9 = 3 days: 22 → 25 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. The delay (8) is within the float (9): the end does not move. New duration: 22 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>9 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>3 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>9 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>3 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>6 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>7 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>Project duration = 22 days</li><li>Total float of E = 9 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>2</td><td class='n'>9</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>17</td><td class='n'>19</td><td class='n'>10</td><td class='n'>1</td></tr><tr class=''><td><b>D</b></td><td class='n'>3</td><td class='n'>7</td><td class='n'>10</td><td class='n'>12</td><td class='n'>15</td><td class='n'>5</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>10</td><td class='n'>13</td><td class='n'>19</td><td class='n'>22</td><td class='n'>9</td><td class='n'>9</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>6</td><td class='n'>9</td><td class='n'>15</td><td class='n'>9</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>7</td><td class='n'>15</td><td class='n'>22</td><td class='n'>15</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1832,15 +1832,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before E can start?",
+    "question": "Use the network diagram. Which activities must be finished before F can start?",
     "choices": [
-     "A, F",
-     "F, G",
-     "A only",
-     "A, B"
+     "C, D, G",
+     "None, it can start at once",
+     "C only",
+     "C, D, E"
     ],
     "answer": 3,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into E come from A, B: all of them must be finished before E starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into F come from C, D, E: all of them must be finished before F starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -1866,70 +1866,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the latest start (LS) of activity C?",
+    "question": "Activity A (7 days) is followed by D, E, whose latest starts are given. What is the latest start (LS) of A?",
     "choices": [
-     "13",
-     "3",
-     "10",
-     "4"
+     "7",
+     "1",
+     "8",
+     "15"
     ],
     "answer": 1,
-    "explanation": "Backward pass: C is followed by E, F, G, H with LS E: 14, F: 10, G: 20, H: 17. LF(C) = the MINIMUM = 10, so LS = LF − t = 10 − 7 = 3.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 8, then LS = LF − t = 8 − 7 = 1.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>3</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>7</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, B, C</td><td class='n'>6</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>C, E</td><td class='n'>6</td></tr><tr><td><b>H</b></td><td>C, F</td><td class='n'>9</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>LS of D = 8</li><li>LS of E = 14</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>1</td><td class='n'>8</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>7</td><td class='n'>3</td><td class='n'>10</td><td class='n'>3</td><td class='n'>10</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>7</td><td class='n'>9</td><td class='n'>8</td><td class='n'>10</td><td class='n'>1</td><td class='n'>1</td></tr><tr class=''><td><b>E</b></td><td class='n'>6</td><td class='n'>10</td><td class='n'>16</td><td class='n'>14</td><td class='n'>20</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>10</td><td class='n'>17</td><td class='n'>10</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>6</td><td class='n'>16</td><td class='n'>22</td><td class='n'>20</td><td class='n'>26</td><td class='n'>4</td><td class='n'>4</td></tr><tr class='crit'><td><b>H</b></td><td class='n'>9</td><td class='n'>17</td><td class='n'>26</td><td class='n'>17</td><td class='n'>26</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 26 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
      "23 days",
-     "19 days",
+     "24 days",
      "31 days",
-     "22 days"
+     "25 days"
     ],
     "answer": 0,
-    "explanation": "The completion time is the length of the longest path, B–C–D–E–G = 23 days (max EF at the finish). Adding all durations (31) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only G end at the Finish: max = 23 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>2</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>3</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>B, C</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>A, B, D</td><td class='n'>3</td></tr><tr><td><b>F</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>G</b></td><td>B, E, F</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of G (ends at Finish) = 23</li><li>EF of A = 2</li><li>EF of B = 3</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>10</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>4</td><td class='n'>3</td><td class='n'>7</td><td class='n'>3</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>7</td><td class='n'>15</td><td class='n'>7</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>3</td><td class='n'>15</td><td class='n'>18</td><td class='n'>15</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>6</td><td class='n'>2</td><td class='n'>8</td><td class='n'>12</td><td class='n'>18</td><td class='n'>10</td><td class='n'>10</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>5</td><td class='n'>18</td><td class='n'>23</td><td class='n'>18</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
-     "22 days",
-     "21 days",
      "41 days",
+     "19 days",
+     "42 days",
      "23 days"
     ],
     "answer": 3,
-    "explanation": "The completion time is the length of the longest path, A–C–E–H = 23 days (max EF at the finish). Adding all durations (41) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only F, H end at the Finish: max = 23 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>4</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>2</td></tr><tr><td><b>D</b></td><td>A, C</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, C</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>D</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>B, D</td><td class='n'>5</td></tr><tr><td><b>H</b></td><td>B, E, G</td><td class='n'>4</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of F (ends at Finish) = 19</li><li>EF of H (ends at Finish) = 23</li><li>EF of A = 8</li><li>EF of B = 4</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>10</td><td class='n'>14</td><td class='n'>10</td><td class='n'>8</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>2</td><td class='n'>8</td><td class='n'>10</td><td class='n'>8</td><td class='n'>10</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>12</td><td class='n'>14</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>10</td><td class='n'>19</td><td class='n'>10</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>7</td><td class='n'>12</td><td class='n'>19</td><td class='n'>16</td><td class='n'>23</td><td class='n'>4</td><td class='n'>4</td></tr><tr class=''><td><b>G</b></td><td class='n'>5</td><td class='n'>12</td><td class='n'>17</td><td class='n'>14</td><td class='n'>19</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>H</b></td><td class='n'>4</td><td class='n'>19</td><td class='n'>23</td><td class='n'>19</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
-     "17 days",
-     "18 days",
+     "16 days",
+     "39 days",
      "19 days",
-     "39 days"
+     "35 days"
     ],
     "answer": 2,
-    "explanation": "The completion time is the length of the longest path, A–F–G = 19 days (max EF at the finish). Adding all durations (39) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only E, G end at the Finish: max = 19 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of E (ends at Finish) = 16</li><li>EF of G (ends at Finish) = 19</li><li>EF of A = 5</li><li>EF of B = 3</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>2</td><td class='n'>5</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>3</td><td class='n'>7</td><td class='n'>7</td><td class='n'>11</td><td class='n'>4</td><td class='n'>1</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>6</td><td class='n'>11</td><td class='n'>3</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>8</td><td class='n'>8</td><td class='n'>16</td><td class='n'>11</td><td class='n'>19</td><td class='n'>3</td><td class='n'>3</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>5</td><td class='n'>13</td><td class='n'>5</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>13</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -1951,36 +1951,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the free float of activity A?",
+    "question": "Activity A finishes at the earliest at 4 (EF). The earliest starts of its successors are given. What is the free float of A?",
     "choices": [
      "0 days",
-     "3 days",
-     "4 days",
-     "2 days"
+     "2 days",
+     "1 day",
+     "9 days"
     ],
     "answer": 0,
-    "explanation": "Free float = ES(successor) − EF(current). A finishes at 4 at the earliest and its successors C, E start at 4 at the earliest: free float = 4 − 4 = 0. Its total float is 2: free float can never be more than total float.",
+    "explanation": "Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: 4 − 4 = 0. (Its total float is 2: free float is never more than total float.)",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>4</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>2</td></tr><tr><td><b>D</b></td><td>B, C</td><td class='n'>5</td></tr><tr><td><b>E</b></td><td>A, D</td><td class='n'>2</td></tr><tr><td><b>F</b></td><td>C</td><td class='n'>2</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>ES of C = 4</li><li>ES of E = 13</li><li>EF of A = 4</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>2</td><td class='n'>6</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>6</td><td class='n'>8</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>5</td><td class='n'>8</td><td class='n'>13</td><td class='n'>8</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>2</td><td class='n'>13</td><td class='n'>15</td><td class='n'>13</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>2</td><td class='n'>6</td><td class='n'>8</td><td class='n'>13</td><td class='n'>15</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 15 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the free float of activity E?",
+    "question": "Activity E finishes at the earliest at 9 (EF). The earliest starts of its successors are given. What is the free float of E?",
     "choices": [
-     "3 days",
-     "5 days",
      "2 days",
+     "1 day",
+     "3 days",
      "0 days"
     ],
     "answer": 3,
-    "explanation": "Free float = ES(successor) − EF(current). E finishes at 9 at the earliest and its successors F, G start at 9 at the earliest: free float = 9 − 9 = 0. Its total float is 2: free float can never be more than total float.",
+    "explanation": "Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: 9 − 9 = 0. (Its total float is 2: free float is never more than total float.)",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>ES of F = 12</li><li>ES of G = 9</li><li>EF of E = 9</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>1</td><td class='n'>4</td><td class='n'>1</td><td class='n'>1</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>10</td><td class='n'>12</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>4</td><td class='n'>12</td><td class='n'>4</td><td class='n'>12</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>5</td><td class='n'>4</td><td class='n'>9</td><td class='n'>6</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>12</td><td class='n'>20</td><td class='n'>12</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>11</td><td class='n'>20</td><td class='n'>2</td><td class='n'>2</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 20 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2019,7 +2019,7 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the cost variance CV = EV − AC today?",
+    "question": "Using the values below, what is the cost variance (CV)?",
     "choices": [
      "-11 k€",
      "-45 k€",
@@ -2031,7 +2031,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>10</td><td class='n'>100 %</td><td class='n'>50 %</td><td class='n'>4</td></tr><tr><td><b>T2</b></td><td class='n'>80</td><td class='n'>100 %</td><td class='n'>50 %</td><td class='n'>40</td></tr><tr><td><b>T3</b></td><td class='n'>80</td><td class='n'>0 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T4</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>62</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>140 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>95 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>106 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>10</td><td class='n'>5</td><td class='n'>4</td></tr><tr><td>T2</td><td class='n'>80</td><td class='n'>40</td><td class='n'>40</td></tr><tr><td>T3</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T4</td><td class='n'>50</td><td class='n'>50</td><td class='n'>62</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>140</b></td><td class='n'><b>95</b></td><td class='n'><b>106</b></td></tr></table><div class='cap'>SV = EV − PV = -45 k€, CV = EV − AC = -11 k€, SPI = EV/PV = 0.68, CPI = EV/AC = 0.90.</div>"
    },
    {
@@ -2177,15 +2177,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before G can start?",
+    "question": "Use the network diagram. Which activities must be finished before D can start?",
     "choices": [
-     "C, F",
-     "C, D",
-     "C only",
-     "None, it can start at once"
+     "A, B",
+     "A, F",
+     "A only",
+     "E"
     ],
     "answer": 0,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into G come from C, F: all of them must be finished before G starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into D come from A, B: all of them must be finished before D starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -2211,70 +2211,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
+     "A–D–F–G",
      "B–D–F–G",
-     "A–C–E–H",
      "A–C–F–G",
-     "A–D–F–G"
+     "A–C–E–H"
     ],
     "answer": 2,
-    "explanation": "Path lengths: A–C–F–G = 22; A–D–F–G = 20; B–D–F–G = 19; A–C–E–H = 18. The critical path is the longest one (22 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (A–C–F–G = 22 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 578 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='46' class='ar' marker-end='url(#m)'/><line x1='486' y1='46' x2='542' y2='91' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='558' cy='91.0' r='13' class='se'/><text x='558' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>4 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='43.0' class='t1'>G</text><text x='451.0' y='63.0' class='t2'>6 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>H</text><text x='451.0' y='139.0' class='t2'>3 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 578 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='413' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='413' y2='46' class='ar' marker-end='url(#m)'/><line x1='486' y1='46' x2='542' y2='91' class='ar' marker-end='url(#m)'/><line x1='486' y1='122' x2='542' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='558' cy='91.0' r='13' class='se'/><text x='558' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>4 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text><rect x='416' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='43.0' class='t1'>G</text><text x='451.0' y='63.0' class='t2'>6 d</text><rect x='416' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='451.0' y='119.0' class='t1'>H</text><text x='451.0' y='139.0' class='t2'>3 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>A–C–E–H : 18 days</li><li>A–C–F–G : 22 days</li><li>B–D–F–G : 19 days</li><li>A–D–F–G : 20 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>3</td><td class='n'>6</td><td class='n'>3</td><td class='n'>1</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>4</td><td class='n'>9</td><td class='n'>6</td><td class='n'>11</td><td class='n'>2</td><td class='n'>2</td></tr><tr class=''><td><b>E</b></td><td class='n'>4</td><td class='n'>11</td><td class='n'>15</td><td class='n'>15</td><td class='n'>19</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>11</td><td class='n'>16</td><td class='n'>11</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>16</td><td class='n'>22</td><td class='n'>16</td><td class='n'>22</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>3</td><td class='n'>15</td><td class='n'>18</td><td class='n'>19</td><td class='n'>22</td><td class='n'>4</td><td class='n'>4</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 22 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
-     "B–E",
+     "A–D–F",
      "A–C–D–F",
-     "B–D–F",
-     "A–D–F"
+     "B–E",
+     "B–D–F"
     ],
     "answer": 1,
-    "explanation": "Path lengths: A–C–D–F = 23; B–D–F = 19; A–D–F = 18; B–E = 14. The critical path is the longest one (23 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (A–C–D–F = 23 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>5</td></tr><tr><td><b>D</b></td><td>A, B, C</td><td class='n'>7</td></tr><tr><td><b>E</b></td><td>B</td><td class='n'>7</td></tr><tr><td><b>F</b></td><td>D</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>B–D–F : 19 days</li><li>A–D–F : 18 days</li><li>A–C–D–F : 23 days</li><li>B–E : 14 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>5</td><td class='n'>6</td><td class='n'>11</td><td class='n'>6</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>11</td><td class='n'>18</td><td class='n'>11</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>7</td><td class='n'>7</td><td class='n'>14</td><td class='n'>16</td><td class='n'>23</td><td class='n'>9</td><td class='n'>9</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>18</td><td class='n'>23</td><td class='n'>18</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
      "25 days",
-     "24 days",
      "38 days",
+     "48 days",
      "23 days"
     ],
     "answer": 0,
-    "explanation": "The completion time is the length of the longest path, B–C–D–E = 25 days (max EF at the finish). Adding all durations (38) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only E, F end at the Finish: max = 25 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>8</td></tr><tr><td><b>D</b></td><td>C</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>B, C, D</td><td class='n'>2</td></tr><tr><td><b>F</b></td><td>A, C</td><td class='n'>8</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of E (ends at Finish) = 25</li><li>EF of F (ends at Finish) = 23</li><li>EF of A = 5</li><li>EF of B = 7</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>12</td><td class='n'>17</td><td class='n'>12</td><td class='n'>10</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>7</td><td class='n'>15</td><td class='n'>7</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>15</td><td class='n'>23</td><td class='n'>15</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>2</td><td class='n'>23</td><td class='n'>25</td><td class='n'>23</td><td class='n'>25</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>8</td><td class='n'>15</td><td class='n'>23</td><td class='n'>17</td><td class='n'>25</td><td class='n'>2</td><td class='n'>2</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 25 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
-     "A–E–G",
      "A–D–G",
      "A–D–F",
+     "A–E–G",
      "B–C–G"
     ],
     "answer": 3,
-    "explanation": "Path lengths: B–C–G = 16; A–D–F = 14; A–D–G = 14; A–E–G = 14. The critical path is the longest one (16 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (B–C–G = 16 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>A–E–G : 14 days</li><li>A–D–F : 14 days</li><li>A–D–G : 14 days</li><li>B–C–G : 16 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>2</td><td class='n'>10</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>2</td></tr><tr class=''><td><b>F</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>14</td><td class='n'>16</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>2</td><td class='n'>14</td><td class='n'>16</td><td class='n'>14</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 16 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2296,36 +2296,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. Activity A is delayed by 6 days. What is the new project completion time?",
+    "question": "The project lasts 21 days and activity A has a total float of 4 days. A is delayed by 7 days. What is the new project completion time?",
     "choices": [
      "21 days",
-     "23 days",
+     "24 days",
      "25 days",
-     "27 days"
+     "28 days"
     ],
     "answer": 1,
-    "explanation": "A has a total float of 4 days. A delay of 6 days uses the float and pushes the end by 6 − 4 = 2 days: 21 → 23 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. Only the part above the float moves the end: 7 − 4 = 3 days. New duration: 24 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>2</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>A, B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, B, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>B, E</td><td class='n'>4</td></tr><tr><td><b>G</b></td><td>C, D</td><td class='n'>2</td></tr><tr><td><b>H</b></td><td>A, G</td><td class='n'>2</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>Project duration = 21 days</li><li>Total float of A = 4 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>4</td><td class='n'>4</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>6</td><td class='n'>10</td><td class='n'>13</td><td class='n'>17</td><td class='n'>7</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>2</td><td class='n'>6</td><td class='n'>8</td><td class='n'>6</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>8</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>4</td><td class='n'>17</td><td class='n'>21</td><td class='n'>17</td><td class='n'>21</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>17</td><td class='n'>19</td><td class='n'>7</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>19</td><td class='n'>21</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 21 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the total float (slack) of activity A?",
+    "question": "For activity A, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
      "3 days",
-     "6 days",
      "0 days",
-     "9 days"
+     "9 days",
+     "6 days"
     ],
     "answer": 0,
-    "explanation": "A: ES = 0, EF = 6, LS = 3, LF = 9. Total float = LS − ES = 3 − 0 = 3 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 3 − 0 = 3 (or LF − EF = 9 − 6, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>6 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>9 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>9 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>6 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>9 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>9 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>7 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>A: ES = 0, EF = 6, LS = 3, LF = 9</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>3</td><td class='n'>9</td><td class='n'>3</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>9</td><td class='n'>6</td><td class='n'>15</td><td class='n'>12</td><td class='n'>21</td><td class='n'>6</td><td class='n'>1</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>7</td><td class='n'>9</td><td class='n'>16</td><td class='n'>9</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>16</td><td class='n'>19</td><td class='n'>21</td><td class='n'>24</td><td class='n'>5</td><td class='n'>5</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>16</td><td class='n'>24</td><td class='n'>16</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2526,7 +2526,7 @@ window.QCM_VERSIONS = [
     "choices": [
      "None, it can start at once",
      "C, D",
-     "B, C",
+     "C, F",
      "C only"
     ],
     "answer": 1,
@@ -2556,70 +2556,70 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the earliest start (ES) of activity G?",
+    "question": "Activity G needs C, D, E. Their earliest finish times are given. What is the earliest start (ES) of G?",
     "choices": [
-     "16",
-     "12",
      "38",
+     "12",
+     "16",
      "14"
     ],
     "answer": 3,
-    "explanation": "G needs C, D, E, which finish at C: 14, D: 12, E: 12. ES = the MAXIMUM of the predecessors' EF = 14 (G must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because G must wait for all of them: max(14, 12, 12) = 14.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of C = 14</li><li>EF of D = 12</li><li>EF of E = 12</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>2</td><td class='n'>10</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>2</td></tr><tr class=''><td><b>F</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>14</td><td class='n'>16</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>2</td><td class='n'>14</td><td class='n'>16</td><td class='n'>14</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 16 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
-     "B–D–E",
      "B–F–G",
+     "B–C–E",
      "A–F–G",
-     "B–C–E"
+     "B–D–E"
     ],
     "answer": 2,
-    "explanation": "Path lengths: A–F–G = 19; B–F–G = 17; B–D–E = 16; B–C–E = 15. The critical path is the longest one (19 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (A–F–G = 19 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>5 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>E</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>F</text><text x='227.0' y='215.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>B–F–G : 17 days</li><li>B–D–E : 16 days</li><li>B–C–E : 15 days</li><li>A–F–G : 19 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>2</td><td class='n'>5</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>4</td><td class='n'>3</td><td class='n'>7</td><td class='n'>7</td><td class='n'>11</td><td class='n'>4</td><td class='n'>1</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>6</td><td class='n'>11</td><td class='n'>3</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>8</td><td class='n'>8</td><td class='n'>16</td><td class='n'>11</td><td class='n'>19</td><td class='n'>3</td><td class='n'>3</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>5</td><td class='n'>13</td><td class='n'>5</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>13</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the earliest start (ES) of activity F?",
+    "question": "Activity F needs C, D. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "16",
+     "18",
      "11",
      "7",
-     "18"
+     "16"
     ],
     "answer": 1,
-    "explanation": "F needs C, D, which finish at C: 11, D: 7. ES = the MAXIMUM of the predecessors' EF = 11 (F must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(11, 7) = 11.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>4 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>7 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>5 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of C = 11</li><li>EF of D = 7</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>4</td><td class='n'>8</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>7</td><td class='n'>4</td><td class='n'>11</td><td class='n'>4</td><td class='n'>11</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>3</td><td class='n'>4</td><td class='n'>7</td><td class='n'>8</td><td class='n'>11</td><td class='n'>4</td><td class='n'>4</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>11</td><td class='n'>14</td><td class='n'>13</td><td class='n'>16</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>11</td><td class='n'>16</td><td class='n'>11</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 16 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
      "19 days",
      "17 days",
-     "18 days",
-     "35 days"
+     "35 days",
+     "36 days"
     ],
     "answer": 0,
-    "explanation": "The completion time is the length of the longest path, A–C–F = 19 days (max EF at the finish). Adding all durations (35) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only E, F end at the Finish: max = 19 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of E (ends at Finish) = 17</li><li>EF of F (ends at Finish) = 19</li><li>EF of A = 8</li><li>EF of B = 5</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>3</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>8</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>5</td><td class='n'>7</td><td class='n'>8</td><td class='n'>10</td><td class='n'>3</td><td class='n'>1</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>10</td><td class='n'>19</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>14</td><td class='n'>19</td><td class='n'>14</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2641,36 +2641,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. Activity C is delayed by 8 days. What is the new project completion time?",
+    "question": "The project lasts 24 days and activity B has a total float of 1 days. B is delayed by 2 days. What is the new project completion time?",
     "choices": [
      "24 days",
-     "32 days",
      "26 days",
-     "30 days"
+     "25 days",
+     "27 days"
     ],
     "answer": 2,
-    "explanation": "C has a total float of 6 days. A delay of 8 days uses the float and pushes the end by 8 − 6 = 2 days: 24 → 26 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. Only the part above the float moves the end: 2 − 1 = 1 days. New duration: 25 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>8 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>8 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>7 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>3 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>8 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>Project duration = 24 days</li><li>Total float of B = 1 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>1</td><td class='n'>8</td><td class='n'>1</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>7</td><td class='n'>10</td><td class='n'>13</td><td class='n'>16</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>8</td><td class='n'>16</td><td class='n'>8</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>16</td><td class='n'>19</td><td class='n'>21</td><td class='n'>24</td><td class='n'>5</td><td class='n'>5</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>16</td><td class='n'>24</td><td class='n'>16</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the total float (slack) of activity B?",
+    "question": "For activity D, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
-     "7 days",
-     "2 days",
      "5 days",
-     "0 days"
+     "4 days",
+     "0 days",
+     "9 days"
     ],
     "answer": 1,
-    "explanation": "B: ES = 0, EF = 5, LS = 2, LF = 7. Total float = LS − ES = 2 − 0 = 2 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 14 − 10 = 4 (or LF − EF = 19 − 15, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>7</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>3</td></tr><tr><td><b>D</b></td><td>C</td><td class='n'>5</td></tr><tr><td><b>E</b></td><td>A, B</td><td class='n'>6</td></tr><tr><td><b>F</b></td><td>E</td><td class='n'>6</td></tr><tr><td><b>G</b></td><td>D, E, F</td><td class='n'>6</td></tr><tr><td><b>H</b></td><td>B, D</td><td class='n'>3</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>D: ES = 10, EF = 15, LS = 14, LF = 19</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>2</td><td class='n'>7</td><td class='n'>2</td><td class='n'>2</td></tr><tr class=''><td><b>C</b></td><td class='n'>3</td><td class='n'>7</td><td class='n'>10</td><td class='n'>11</td><td class='n'>14</td><td class='n'>4</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>5</td><td class='n'>10</td><td class='n'>15</td><td class='n'>14</td><td class='n'>19</td><td class='n'>4</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>6</td><td class='n'>7</td><td class='n'>13</td><td class='n'>7</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>6</td><td class='n'>13</td><td class='n'>19</td><td class='n'>13</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>6</td><td class='n'>19</td><td class='n'>25</td><td class='n'>19</td><td class='n'>25</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>H</b></td><td class='n'>3</td><td class='n'>15</td><td class='n'>18</td><td class='n'>22</td><td class='n'>25</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 25 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2692,7 +2692,7 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the schedule performance index SPI = EV / PV?",
+    "question": "Using the values below, what is the schedule performance index (SPI)?",
     "choices": [
      "1.02",
      "1.06",
@@ -2704,7 +2704,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>30</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>25</td></tr><tr><td><b>T2</b></td><td class='n'>30</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>33</td></tr><tr><td><b>T3</b></td><td class='n'>30</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>30</td></tr><tr><td><b>T4</b></td><td class='n'>40</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>32</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>130 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>122.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>120 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>30</td><td class='n'>22.5</td><td class='n'>25</td></tr><tr><td>T2</td><td class='n'>30</td><td class='n'>30</td><td class='n'>33</td></tr><tr><td>T3</td><td class='n'>30</td><td class='n'>30</td><td class='n'>30</td></tr><tr><td>T4</td><td class='n'>40</td><td class='n'>40</td><td class='n'>32</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>130</b></td><td class='n'><b>122.5</b></td><td class='n'><b>120</b></td></tr></table><div class='cap'>SV = EV − PV = -7.5 k€, CV = EV − AC = +2.5 k€, SPI = EV/PV = 0.94, CPI = EV/AC = 1.02.</div>"
    },
    {
@@ -2872,7 +2872,7 @@ window.QCM_VERSIONS = [
      "A only",
      "F",
      "A, B",
-     "A, C"
+     "A, F"
     ],
     "answer": 2,
     "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into D come from A, B: all of them must be finished before D starts.",
@@ -2901,49 +2901,49 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the project completion time?",
+    "question": "Given the earliest finish (EF) values below, what is the project completion time?",
     "choices": [
      "15 days",
-     "14 days",
+     "25 days",
      "12 days",
-     "25 days"
+     "27 days"
     ],
     "answer": 0,
-    "explanation": "The completion time is the length of the longest path, A–C–F = 15 days (max EF at the finish). Adding all durations (25) ignores that activities run in parallel.",
+    "explanation": "Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only E, F end at the Finish: max = 15 days. Other EF values do not matter, and you never add them up.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>5 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 182' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='91' x2='77' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='46' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='31' y1='91' x2='77' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='122' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='122' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='46' class='ar' marker-end='url(#m)'/><line x1='374' y1='46' x2='430' y2='91' class='ar' marker-end='url(#m)'/><line x1='374' y1='122' x2='430' y2='91' class='ar' marker-end='url(#m)'/><circle cx='18' cy='91.0' r='13' class='se'/><text x='18' y='123.0' class='t3'>Start</text><circle cx='446' cy='91.0' r='13' class='se'/><text x='446' y='123.0' class='t3'>Finish</text><rect x='80' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='43.0' class='t1'>A</text><text x='115.0' y='63.0' class='t2'>5 d</text><rect x='80' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='119.0' class='t1'>B</text><text x='115.0' y='139.0' class='t2'>4 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>4 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>3 d</text><rect x='304' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='43.0' class='t1'>E</text><text x='339.0' y='63.0' class='t2'>3 d</text><rect x='304' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='119.0' class='t1'>F</text><text x='339.0' y='139.0' class='t2'>6 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>EF of E (ends at Finish) = 12</li><li>EF of F (ends at Finish) = 15</li><li>EF of A = 5</li><li>EF of B = 4</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>5</td><td class='n'>1</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>4</td><td class='n'>5</td><td class='n'>9</td><td class='n'>5</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>3</td><td class='n'>5</td><td class='n'>8</td><td class='n'>9</td><td class='n'>12</td><td class='n'>4</td><td class='n'>1</td></tr><tr class=''><td><b>E</b></td><td class='n'>3</td><td class='n'>9</td><td class='n'>12</td><td class='n'>12</td><td class='n'>15</td><td class='n'>3</td><td class='n'>3</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>6</td><td class='n'>9</td><td class='n'>15</td><td class='n'>9</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 15 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity D?",
+    "question": "Activity D needs A, B, C. Their earliest finish times are given. What is the earliest start (ES) of D?",
     "choices": [
      "5",
-     "17",
      "21",
+     "17",
      "9"
     ],
     "answer": 3,
-    "explanation": "D needs A, B, C, which finish at A: 9, B: 5, C: 7. ES = the MAXIMUM of the predecessors' EF = 9 (D must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because D must wait for all of them: max(9, 5, 7) = 9.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>9</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>2</td></tr><tr><td><b>D</b></td><td>A, B, C</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>A, B</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>7</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of A = 9</li><li>EF of B = 5</li><li>EF of C = 7</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>2</td><td class='n'>7</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>5</td><td class='n'>7</td><td class='n'>7</td><td class='n'>9</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>9</td><td class='n'>17</td><td class='n'>9</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>15</td><td class='n'>24</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>17</td><td class='n'>24</td><td class='n'>17</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Activity D takes 3 more days than planned. What is the new project completion time?",
+    "question": "The critical path is A–D–F (20 days). Activity A takes 2 more days than planned. What is the new project completion time?",
     "choices": [
+     "21 days",
+     "24 days",
      "22 days",
-     "26 days",
-     "23 days",
      "20 days"
     ],
     "answer": 2,
-    "explanation": "D is on the critical path (A–D–F), so its slack is 0: every day of delay moves the project end. 20 + 3 = 23 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 20 + 2 = 22 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
@@ -2952,19 +2952,19 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. Which path is the critical path?",
+    "question": "The path lengths are given below. Which path is the critical path?",
     "choices": [
-     "A–C–G",
+     "B–E–F",
      "A–D–E–F",
-     "A–G",
-     "B–E–F"
+     "A–C–G",
+     "A–G"
     ],
     "answer": 1,
-    "explanation": "Path lengths: A–D–E–F = 27; B–E–F = 20; A–C–G = 18; A–G = 11. The critical path is the longest one (27 days); its activities have zero slack.",
+    "explanation": "Rule: the critical path is always the LONGEST path in the project network (A–D–E–F = 27 days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
     "image": "pages/16-project-network.jpg",
     "where": "Project Network",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>7</td></tr><tr><td><b>D</b></td><td>A</td><td class='n'>9</td></tr><tr><td><b>E</b></td><td>B, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>E</td><td class='n'>3</td></tr><tr><td><b>G</b></td><td>A, C</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>A–G : 11 days</li><li>A–C–G : 18 days</li><li>B–E–F : 20 days</li><li>A–D–E–F : 27 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>7</td><td class='n'>15</td><td class='n'>7</td><td class='n'>7</td></tr><tr class=''><td><b>C</b></td><td class='n'>7</td><td class='n'>6</td><td class='n'>13</td><td class='n'>15</td><td class='n'>22</td><td class='n'>9</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>9</td><td class='n'>6</td><td class='n'>15</td><td class='n'>6</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>9</td><td class='n'>15</td><td class='n'>24</td><td class='n'>15</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>3</td><td class='n'>24</td><td class='n'>27</td><td class='n'>24</td><td class='n'>27</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>5</td><td class='n'>13</td><td class='n'>18</td><td class='n'>22</td><td class='n'>27</td><td class='n'>9</td><td class='n'>9</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 27 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -2986,36 +2986,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the total float (slack) of activity B?",
+    "question": "For activity C, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
+     "4 days",
      "0 days",
-     "5 days",
-     "7 days",
+     "3 days",
      "2 days"
     ],
     "answer": 3,
-    "explanation": "B: ES = 0, EF = 5, LS = 2, LF = 7. Total float = LS − ES = 2 − 0 = 2 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 7 − 5 = 2 (or LF − EF = 9 − 7, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>9</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>2</td></tr><tr><td><b>D</b></td><td>A, B, C</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>A, B</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>7</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>C: ES = 5, EF = 7, LS = 7, LF = 9</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>9</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>2</td><td class='n'>7</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>5</td><td class='n'>7</td><td class='n'>7</td><td class='n'>9</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>9</td><td class='n'>17</td><td class='n'>9</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>15</td><td class='n'>24</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>17</td><td class='n'>24</td><td class='n'>17</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. Activity A is delayed by 12 days. What is the new project completion time?",
+    "question": "The project lasts 23 days and activity A has a total float of 10 days. A is delayed by 11 days. What is the new project completion time?",
     "choices": [
-     "35 days",
+     "34 days",
      "23 days",
-     "25 days",
+     "24 days",
      "33 days"
     ],
     "answer": 2,
-    "explanation": "A has a total float of 10 days. A delay of 12 days uses the float and pushes the end by 12 − 10 = 2 days: 23 → 25 days.",
+    "explanation": "Rule: total float is the delay allowed without moving the project end. Only the part above the float moves the end: 11 − 10 = 1 days. New duration: 24 days.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>2</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>3</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>4</td></tr><tr><td><b>D</b></td><td>B, C</td><td class='n'>8</td></tr><tr><td><b>E</b></td><td>A, B, D</td><td class='n'>3</td></tr><tr><td><b>F</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>G</b></td><td>B, E, F</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>Project duration = 23 days</li><li>Total float of A = 10 days</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>2</td><td class='n'>0</td><td class='n'>2</td><td class='n'>10</td><td class='n'>12</td><td class='n'>10</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>4</td><td class='n'>3</td><td class='n'>7</td><td class='n'>3</td><td class='n'>7</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>7</td><td class='n'>15</td><td class='n'>7</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>3</td><td class='n'>15</td><td class='n'>18</td><td class='n'>15</td><td class='n'>18</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>6</td><td class='n'>2</td><td class='n'>8</td><td class='n'>12</td><td class='n'>18</td><td class='n'>10</td><td class='n'>10</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>5</td><td class='n'>18</td><td class='n'>23</td><td class='n'>18</td><td class='n'>23</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 23 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -3049,12 +3049,12 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>40</td><td class='n'>25 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T2</b></td><td class='n'>40</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>44</td></tr><tr><td><b>T3</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>30</td></tr><tr><td><b>T4</b></td><td class='n'>60</td><td class='n'>75 %</td><td class='n'>100 %</td><td class='n'>60</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>145 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>137.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>134 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>10</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T2</td><td class='n'>40</td><td class='n'>40</td><td class='n'>44</td></tr><tr><td>T3</td><td class='n'>50</td><td class='n'>37.5</td><td class='n'>30</td></tr><tr><td>T4</td><td class='n'>45</td><td class='n'>60</td><td class='n'>60</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>145</b></td><td class='n'><b>137.5</b></td><td class='n'><b>134</b></td></tr></table><div class='cap'>SV = EV − PV = -7.5 k€, CV = EV − AC = +3.5 k€, SPI = EV/PV = 0.95, CPI = EV/AC = 1.03.</div>"
    },
    {
     "chapter": "7. Cost management",
-    "question": "What is the cost variance CV = EV − AC today?",
+    "question": "Using the values below, what is the cost variance (CV)?",
     "choices": [
      "+56 k€",
      "-3.5 k€",
@@ -3066,7 +3066,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>80</td><td class='n'>75 %</td><td class='n'>25 %</td><td class='n'>16</td></tr><tr><td><b>T2</b></td><td class='n'>50</td><td class='n'>100 %</td><td class='n'>75 %</td><td class='n'>38</td></tr><tr><td><b>T3</b></td><td class='n'>50</td><td class='n'>25 %</td><td class='n'>25 %</td><td class='n'>11</td></tr><tr><td><b>T4</b></td><td class='n'>30</td><td class='n'>25 %</td><td class='n'>25 %</td><td class='n'>9</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>130 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>77.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>74 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>60</td><td class='n'>20</td><td class='n'>16</td></tr><tr><td>T2</td><td class='n'>50</td><td class='n'>37.5</td><td class='n'>38</td></tr><tr><td>T3</td><td class='n'>12.5</td><td class='n'>12.5</td><td class='n'>11</td></tr><tr><td>T4</td><td class='n'>7.5</td><td class='n'>7.5</td><td class='n'>9</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>130</b></td><td class='n'><b>77.5</b></td><td class='n'><b>74</b></td></tr></table><div class='cap'>SV = EV − PV = -52.5 k€, CV = EV − AC = +3.5 k€, SPI = EV/PV = 0.60, CPI = EV/AC = 1.05.</div>"
    },
    {
@@ -3212,15 +3212,15 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "4. Time management & networks",
-    "question": "Use the network diagram. Which activities must be finished before G can start?",
+    "question": "Use the network diagram. Which activities must be finished before F can start?",
     "choices": [
-     "B, E",
-     "E only",
-     "None, it can start at once",
-     "E, F"
+     "A, D",
+     "A only",
+     "G",
+     "A, B"
     ],
     "answer": 3,
-    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into G come from E, F: all of them must be finished before G starts.",
+    "explanation": "In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into F come from A, B: all of them must be finished before F starts.",
     "image": "pages/24-network-diagrams.jpg",
     "where": "Project time management – Network Logic Diagram",
     "ext": null,
@@ -3246,66 +3246,66 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity D?",
+    "question": "Activity D needs B, C. Their earliest finish times are given. What is the earliest start (ES) of D?",
     "choices": [
      "6",
      "8",
-     "14",
-     "13"
+     "13",
+     "14"
     ],
     "answer": 1,
-    "explanation": "D needs B, C, which finish at B: 8, C: 6. ES = the MAXIMUM of the predecessors' EF = 8 (D must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because D must wait for all of them: max(8, 6) = 8.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>4</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>2</td></tr><tr><td><b>D</b></td><td>B, C</td><td class='n'>5</td></tr><tr><td><b>E</b></td><td>A, D</td><td class='n'>2</td></tr><tr><td><b>F</b></td><td>C</td><td class='n'>2</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of B = 8</li><li>EF of C = 6</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>2</td><td class='n'>6</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>6</td><td class='n'>8</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>5</td><td class='n'>8</td><td class='n'>13</td><td class='n'>8</td><td class='n'>13</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>2</td><td class='n'>13</td><td class='n'>15</td><td class='n'>13</td><td class='n'>15</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>F</b></td><td class='n'>2</td><td class='n'>6</td><td class='n'>8</td><td class='n'>13</td><td class='n'>15</td><td class='n'>7</td><td class='n'>7</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 15 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. What is the latest start (LS) of activity E?",
+    "question": "Activity A (4 days) is followed by C, D, E, whose latest starts are given. What is the latest start (LS) of A?",
     "choices": [
-     "6",
-     "11",
+     "0",
      "4",
-     "7"
+     "8",
+     "6"
     ],
     "answer": 0,
-    "explanation": "Backward pass: E is followed by F, G with LS F: 12, G: 11. LF(E) = the MINIMUM = 11, so LS = LF − t = 11 − 5 = 6.",
+    "explanation": "Rule (backward pass): LF = the MINIMUM of the successors' LS = 4, then LS = LF − t = 4 − 4 = 0.",
     "image": "pages/14-cp-step2.jpg",
     "where": "Determining the Critical Path – Step 2 (backward pass)",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>4 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>3 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>2 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>8 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>5 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>8 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>9 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>LS of C = 10</li><li>LS of D = 4</li><li>LS of E = 6</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>3</td><td class='n'>0</td><td class='n'>3</td><td class='n'>1</td><td class='n'>4</td><td class='n'>1</td><td class='n'>1</td></tr><tr class=''><td><b>C</b></td><td class='n'>2</td><td class='n'>4</td><td class='n'>6</td><td class='n'>10</td><td class='n'>12</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>D</b></td><td class='n'>8</td><td class='n'>4</td><td class='n'>12</td><td class='n'>4</td><td class='n'>12</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>5</td><td class='n'>4</td><td class='n'>9</td><td class='n'>6</td><td class='n'>11</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>8</td><td class='n'>12</td><td class='n'>20</td><td class='n'>12</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>9</td><td class='n'>9</td><td class='n'>18</td><td class='n'>11</td><td class='n'>20</td><td class='n'>2</td><td class='n'>2</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 20 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the table. What is the earliest start (ES) of activity F?",
+    "question": "Activity F needs B, D, E. Their earliest finish times are given. What is the earliest start (ES) of F?",
     "choices": [
-     "24",
      "34",
+     "24",
      "6",
      "17"
     ],
     "answer": 3,
-    "explanation": "F needs B, D, E, which finish at B: 6, D: 11, E: 17. ES = the MAXIMUM of the predecessors' EF = 17 (F must wait for all of them).",
+    "explanation": "Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because F must wait for all of them: max(6, 11, 17) = 17.",
     "image": "pages/15-cp-step1.jpg",
     "where": "Determining the Critical Path – Step 1 (forward pass)",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>6</td></tr><tr><td><b>C</b></td><td>B</td><td class='n'>8</td></tr><tr><td><b>D</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>E</b></td><td>C</td><td class='n'>3</td></tr><tr><td><b>F</b></td><td>B, D, E</td><td class='n'>7</td></tr><tr><td><b>G</b></td><td>C</td><td class='n'>4</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>EF of B = 6</li><li>EF of D = 11</li><li>EF of E = 17</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>6</td><td class='n'>11</td><td class='n'>6</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>6</td><td class='n'>5</td><td class='n'>11</td><td class='n'>11</td><td class='n'>17</td><td class='n'>6</td><td class='n'>6</td></tr><tr class='crit'><td><b>E</b></td><td class='n'>3</td><td class='n'>14</td><td class='n'>17</td><td class='n'>14</td><td class='n'>17</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>7</td><td class='n'>17</td><td class='n'>24</td><td class='n'>17</td><td class='n'>24</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>G</b></td><td class='n'>4</td><td class='n'>14</td><td class='n'>18</td><td class='n'>20</td><td class='n'>24</td><td class='n'>6</td><td class='n'>6</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 24 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "5. Critical path (PERT/CPM)",
-    "question": "Use the network diagram. Activity A takes 2 more days than planned. What is the new project completion time?",
+    "question": "The critical path is A–C–F (15 days). Activity C takes 1 more days than planned. What is the new project completion time?",
     "choices": [
-     "19 days",
-     "16 days",
+     "18 days",
      "17 days",
+     "16 days",
      "15 days"
     ],
     "answer": 2,
-    "explanation": "A is on the critical path (A–C–F), so its slack is 0: every day of delay moves the project end. 15 + 2 = 17 days.",
+    "explanation": "Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: 15 + 1 = 16 days.",
     "image": "pages/13-cp-step3.jpg",
     "where": "Determining the Critical Path – Step 3 (slack)",
     "ext": null,
@@ -3331,36 +3331,36 @@ window.QCM_VERSIONS = [
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the table. What is the total float (slack) of activity D?",
+    "question": "For activity D, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
      "3 days",
-     "1 days",
+     "5 days",
      "0 days",
      "2 days"
     ],
     "answer": 0,
-    "explanation": "D: ES = 5, EF = 7, LS = 8, LF = 10. Total float = LS − ES = 8 − 5 = 3 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 8 − 5 = 3 (or LF − EF = 10 − 7, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<table class='qt'><tr><th>Activity</th><th>Immediate predecessors</th><th class='n'>Duration (days)</th></tr><tr><td><b>A</b></td><td>—</td><td class='n'>8</td></tr><tr><td><b>B</b></td><td>—</td><td class='n'>5</td></tr><tr><td><b>C</b></td><td>A</td><td class='n'>6</td></tr><tr><td><b>D</b></td><td>B</td><td class='n'>2</td></tr><tr><td><b>E</b></td><td>A, D</td><td class='n'>9</td></tr><tr><td><b>F</b></td><td>C, D</td><td class='n'>5</td></tr></table>",
+    "data": "<div class='given'><b>Already computed for you:</b><ul><li>D: ES = 5, EF = 7, LS = 8, LF = 10</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class='crit'><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>B</b></td><td class='n'>5</td><td class='n'>0</td><td class='n'>5</td><td class='n'>3</td><td class='n'>8</td><td class='n'>3</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>6</td><td class='n'>8</td><td class='n'>14</td><td class='n'>8</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>2</td><td class='n'>5</td><td class='n'>7</td><td class='n'>8</td><td class='n'>10</td><td class='n'>3</td><td class='n'>1</td></tr><tr class=''><td><b>E</b></td><td class='n'>9</td><td class='n'>8</td><td class='n'>17</td><td class='n'>10</td><td class='n'>19</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>F</b></td><td class='n'>5</td><td class='n'>14</td><td class='n'>19</td><td class='n'>14</td><td class='n'>19</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 19 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
     "chapter": "6. Total float & free float",
-    "question": "Use the network diagram. What is the total float (slack) of activity D?",
+    "question": "For activity D, ES, EF, LS and LF are given. What is its total float (slack)?",
     "choices": [
-     "6 days",
      "4 days",
      "0 days",
+     "6 days",
      "2 days"
     ],
     "answer": 3,
-    "explanation": "D: ES = 8, EF = 12, LS = 10, LF = 14. Total float = LS − ES = 10 − 8 = 2 (same as LF − EF).",
+    "explanation": "Rule: total float = LS − ES = 10 − 8 = 2 (or LF − EF = 14 − 12, same result). LF − ES would mix a finish with a start.",
     "image": "pages/09-floats.jpg",
     "where": "Total float vs Free float",
     "ext": null,
-    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div>",
+    "data": "<svg class='net' viewBox='0 0 466 258' ><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0L10,5L0,10z' fill='#80276C'/></marker></defs><line x1='31' y1='129' x2='77' y2='84' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='122' class='ar' marker-end='url(#m)'/><line x1='150' y1='84' x2='189' y2='198' class='ar' marker-end='url(#m)'/><line x1='31' y1='129' x2='77' y2='160' class='ar' marker-end='url(#m)'/><line x1='150' y1='160' x2='189' y2='46' class='ar' marker-end='url(#m)'/><line x1='262' y1='46' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='84' class='ar' marker-end='url(#m)'/><line x1='262' y1='122' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='262' y1='198' x2='301' y2='160' class='ar' marker-end='url(#m)'/><line x1='374' y1='84' x2='430' y2='129' class='ar' marker-end='url(#m)'/><line x1='374' y1='160' x2='430' y2='129' class='ar' marker-end='url(#m)'/><circle cx='18' cy='129.0' r='13' class='se'/><text x='18' y='161.0' class='t3'>Start</text><circle cx='446' cy='129.0' r='13' class='se'/><text x='446' y='161.0' class='t3'>Finish</text><rect x='80' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='81.0' class='t1'>A</text><text x='115.0' y='101.0' class='t2'>8 d</text><rect x='80' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='115.0' y='157.0' class='t1'>B</text><text x='115.0' y='177.0' class='t2'>6 d</text><rect x='192' y='20.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='43.0' class='t1'>C</text><text x='227.0' y='63.0' class='t2'>8 d</text><rect x='192' y='96.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='119.0' class='t1'>D</text><text x='227.0' y='139.0' class='t2'>4 d</text><rect x='192' y='172.0' width='70' height='52' rx='8' class='bx'/><text x='227.0' y='195.0' class='t1'>E</text><text x='227.0' y='215.0' class='t2'>4 d</text><rect x='304' y='58.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='81.0' class='t1'>F</text><text x='339.0' y='101.0' class='t2'>2 d</text><rect x='304' y='134.0' width='70' height='52' rx='8' class='bx'/><text x='339.0' y='157.0' class='t1'>G</text><text x='339.0' y='177.0' class='t2'>2 d</text></svg><div class='cap'>Activity-on-node diagram. Each box: activity and its duration in days.</div><div class='given'><b>Already computed for you:</b><ul><li>D: ES = 8, EF = 12, LS = 10, LF = 14</li></ul></div>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr><tr class=''><td><b>A</b></td><td class='n'>8</td><td class='n'>0</td><td class='n'>8</td><td class='n'>2</td><td class='n'>10</td><td class='n'>2</td><td class='n'>0</td></tr><tr class='crit'><td><b>B</b></td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>6</td><td class='n'>0</td><td class='n'>0</td></tr><tr class='crit'><td><b>C</b></td><td class='n'>8</td><td class='n'>6</td><td class='n'>14</td><td class='n'>6</td><td class='n'>14</td><td class='n'>0</td><td class='n'>0</td></tr><tr class=''><td><b>D</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>0</td></tr><tr class=''><td><b>E</b></td><td class='n'>4</td><td class='n'>8</td><td class='n'>12</td><td class='n'>10</td><td class='n'>14</td><td class='n'>2</td><td class='n'>2</td></tr><tr class=''><td><b>F</b></td><td class='n'>2</td><td class='n'>12</td><td class='n'>14</td><td class='n'>14</td><td class='n'>16</td><td class='n'>2</td><td class='n'>2</td></tr><tr class='crit'><td><b>G</b></td><td class='n'>2</td><td class='n'>14</td><td class='n'>16</td><td class='n'>14</td><td class='n'>16</td><td class='n'>0</td><td class='n'>0</td></tr></table><div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = 16 days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>"
    },
    {
@@ -3411,7 +3411,7 @@ window.QCM_VERSIONS = [
     "image": "pages/21-cost-values.jpg",
     "where": "Project Cost management – PV, EV, AC",
     "ext": "PMI, PMBOK Guide – earned value management (SV = EV − PV, CV = EV − AC, SPI = EV/PV, CPI = EV/AC)",
-    "data": "<table class='qt'><tr><th>Task</th><th class='n'>Budget (k€)</th><th class='n'>Planned % done today</th><th class='n'>Actual % done today</th><th class='n'>Actual cost so far (k€)</th></tr><tr><td><b>T1</b></td><td class='n'>50</td><td class='n'>50 %</td><td class='n'>25 %</td><td class='n'>10</td></tr><tr><td><b>T2</b></td><td class='n'>80</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>64</td></tr><tr><td><b>T3</b></td><td class='n'>80</td><td class='n'>25 %</td><td class='n'>0 %</td><td class='n'>0</td></tr><tr><td><b>T4</b></td><td class='n'>80</td><td class='n'>100 %</td><td class='n'>100 %</td><td class='n'>72</td></tr></table><div class='cap'>Status report at today's date.</div>",
+    "data": "<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>205 k€</td></tr><tr><td>Earned value (EV)</td><td class='n'>172.5 k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>146 k€</td></tr></table>",
     "sol": "<div class='soltitle'>Worked solution</div><table class='qt'><tr><th>Task</th><th class='n'>PV = budget × planned %</th><th class='n'>EV = budget × actual %</th><th class='n'>AC</th></tr><tr><td>T1</td><td class='n'>25</td><td class='n'>12.5</td><td class='n'>10</td></tr><tr><td>T2</td><td class='n'>80</td><td class='n'>80</td><td class='n'>64</td></tr><tr><td>T3</td><td class='n'>20</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td>T4</td><td class='n'>80</td><td class='n'>80</td><td class='n'>72</td></tr><tr class='crit'><td><b>Total</b></td><td class='n'><b>205</b></td><td class='n'><b>172.5</b></td><td class='n'><b>146</b></td></tr></table><div class='cap'>SV = EV − PV = -32.5 k€, CV = EV − AC = +26.5 k€, SPI = EV/PV = 0.84, CPI = EV/AC = 1.18.</div>"
    },
    {

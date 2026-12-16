@@ -111,76 +111,77 @@ def sol_html(d, p, r, extra=""):
     return (f"<div class='soltitle'>Worked solution</div>{extra}<table class='qt'><tr><th>Act.</th><th class='n'>t</th><th class='n'>ES</th><th class='n'>EF</th><th class='n'>LS</th><th class='n'>LF</th><th class='n'>TF</th><th class='n'>FF</th></tr>{rows}</table>"
             f"<div class='cap'>TF = total float, FF = free float. Highlighted rows are critical (TF = 0). Project duration = {r['T']} days. ES = max EF of predecessors, EF = ES + t, LF = min LS of successors, LS = LF − t, total float = LS − ES, free float = min ES of successors − EF.</div>")
 
+def given_box(items):
+    return "<div class='given'><b>Already computed for you:</b><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul></div>"
+
 def net_questions(rng, d, p, show, types):
+    """One rule per question: the intermediate values are given, the student applies a single step."""
     r = cpm(d, p); T = r['T']; P = paths(d, p)
-    data = svg_net(d, p) if show == 'svg' else table_html(d, p)
-    given = "Use the network diagram." if show == 'svg' else "Use the table."
+    net = svg_net(d, p) if show == 'svg' else ''  # tables dropped: the given values are enough
     S = lambda extra="": sol_html(d, p, r, extra)
     succ = {a: [b for b in d if a in p[b]] for a in d}
-    crit = pstr(P[0])
+    crit = pstr(P[0]); days = lambda n: "1 day" if n == 1 else f"{n} days"
     for t in types:
         if t == 'T':
-            add(C5, f"{given} What is the project completion time?", f"{T} days",
-                uniq3(f"{T} days", [f"{sum(d.values())} days", f"{plen(d,P[1])} days", f"{T-1} days", f"{T+2} days"], [f"{T+k} days" for k in range(3, 9)]),
-                f"The completion time is the length of the longest path, {crit} = {T} days (max EF at the finish). Adding all durations ({sum(d.values())}) ignores that activities run in parallel.",
-                "15-cp-step1", data, S())
+            ends = [a for a in d if not succ[a]]
+            g = given_box([f"EF of {a} (ends at Finish) = {r['EF'][a]}" for a in ends] + [f"EF of {a} = {r['EF'][a]}" for a in d if succ[a] and r['EF'][a] > 0][:2])
+            add(C5, "Given the earliest finish (EF) values below, what is the project completion time?", days(T),
+                uniq3(days(T), [days(sum(r['EF'][a] for a in ends)), days(min(r['EF'][a] for a in ends)), days(sum(d.values()))], [days(T + k) for k in (1, 2, 3, 4)]),
+                f"Rule: the project completion time is the MAXIMUM of the earliest finish times at the Finish node. Only {', '.join(ends)} end at the Finish: max = {T} days. Other EF values do not matter, and you never add them up.",
+                "15-cp-step1", net + g, S())
         elif t == 'CP':
-            others = [pstr(x) for x in P[1:4]]
-            add(C5, f"{given} Which path is the critical path?", crit,
-                uniq3(crit, others, [pstr(x[::-1]) for x in P]),
-                f"Path lengths: " + "; ".join(f"{pstr(x)} = {plen(d,x)}" for x in P[:5]) + f". The critical path is the longest one ({T} days); its activities have zero slack.",
-                "16-project-network", data, S())
+            lst = [f"{pstr(x)} : {plen(d, x)} days" for x in P[:4]]; rng.shuffle(lst)
+            add(C5, "The path lengths are given below. Which path is the critical path?", crit,
+                uniq3(crit, [pstr(P[-1])] + [pstr(x) for x in P[1:4]], [pstr(x[::-1]) for x in P]),
+                f"Rule: the critical path is always the LONGEST path in the project network ({crit} = {T} days). Its activities have zero slack. The shortest path is the most flexible one, not the critical one.",
+                "16-project-network", net + given_box(lst), S())
         elif t == 'ES':
             c = [a for a in d if len(p[a]) >= 2 and len({r['EF'][x] for x in p[a]}) > 1]
             if not c: continue
             a = rng.choice(c); efs = {x: r['EF'][x] for x in p[a]}
-            add(C5, f"{given} What is the earliest start (ES) of activity {a}?", r['ES'][a],
-                uniq3(r['ES'][a], [min(efs.values()), r['EF'][a], r['LS'][a], sum(efs.values())], [r['ES'][a] + k for k in (1, 2, -1, 3)]),
-                f"{a} needs {', '.join(p[a])}, which finish at {', '.join(f'{x}: {v}' for x, v in efs.items())}. ES = the MAXIMUM of the predecessors' EF = {r['ES'][a]} ({a} must wait for all of them).",
-                "15-cp-step1", data, S())
+            add(C5, f"Activity {a} needs {', '.join(p[a])}. Their earliest finish times are given. What is the earliest start (ES) of {a}?", r['ES'][a],
+                uniq3(r['ES'][a], [min(efs.values()), sum(efs.values()), r['ES'][a] + d[a]], [r['ES'][a] + k for k in (1, 2, -1, 3)]),
+                f"Rule (forward pass): ES = the MAXIMUM of the EF of all immediate predecessors, because {a} must wait for all of them: max({', '.join(map(str, efs.values()))}) = {r['ES'][a]}.",
+                "15-cp-step1", net + given_box([f"EF of {x} = {v}" for x, v in efs.items()]), S())
         elif t == 'LS':
             c = [a for a in d if len(succ[a]) >= 2 and len({r['LS'][x] for x in succ[a]}) > 1]
             if not c: continue
             a = rng.choice(c); lss = {x: r['LS'][x] for x in succ[a]}
-            wrongLF = max(lss.values())
-            add(C5, f"{given} What is the latest start (LS) of activity {a}?", r['LS'][a],
-                uniq3(r['LS'][a], [wrongLF - d[a], r['LF'][a], r['ES'][a], r['LS'][a] + 1], [r['LS'][a] + k for k in (2, -1, 3, -2)]),
-                f"Backward pass: {a} is followed by {', '.join(succ[a])} with LS {', '.join(f'{x}: {v}' for x, v in lss.items())}. LF({a}) = the MINIMUM = {r['LF'][a]}, so LS = LF − t = {r['LF'][a]} − {d[a]} = {r['LS'][a]}.",
-                "14-cp-step2", data, S())
+            add(C5, f"Activity {a} ({d[a]} days) is followed by {', '.join(succ[a])}, whose latest starts are given. What is the latest start (LS) of {a}?", r['LS'][a],
+                uniq3(r['LS'][a], [max(lss.values()) - d[a], r['LF'][a], min(lss.values()) + d[a]], [r['LS'][a] + k for k in (1, 2, -1, -2)]),
+                f"Rule (backward pass): LF = the MINIMUM of the successors' LS = {r['LF'][a]}, then LS = LF − t = {r['LF'][a]} − {d[a]} = {r['LS'][a]}.",
+                "14-cp-step2", net + given_box([f"LS of {x} = {v}" for x, v in lss.items()]), S())
         elif t == 'SL':
             c = [a for a in d if r['TF'][a] > 0]
             if not c: continue
             a = rng.choice(c)
-            add(C6, f"{given} What is the total float (slack) of activity {a}?", f"{r['TF'][a]} days" if r['TF'][a] != 1 else "1 day",
-                uniq3(f"{r['TF'][a]} days", [f"{r['FF'][a]} days", "0 days", f"{d[a]} days", f"{r['LF'][a]-r['ES'][a]} days"], [f"{r['TF'][a]+k} days" for k in (1, 2, 3, 4)]),
-                f"{a}: ES = {r['ES'][a]}, EF = {r['EF'][a]}, LS = {r['LS'][a]}, LF = {r['LF'][a]}. Total float = LS − ES = {r['LS'][a]} − {r['ES'][a]} = {r['TF'][a]} (same as LF − EF).",
-                "09-floats", data, S())
+            add(C6, f"For activity {a}, ES, EF, LS and LF are given. What is its total float (slack)?", days(r['TF'][a]),
+                uniq3(days(r['TF'][a]), [days(r['LF'][a] - r['ES'][a]), "0 days", days(d[a])], [days(r['TF'][a] + k) for k in (1, 2, 3, 4)]),
+                f"Rule: total float = LS − ES = {r['LS'][a]} − {r['ES'][a]} = {r['TF'][a]} (or LF − EF = {r['LF'][a]} − {r['EF'][a]}, same result). LF − ES would mix a finish with a start.",
+                "09-floats", net + given_box([f"{a}: ES = {r['ES'][a]}, EF = {r['EF'][a]}, LS = {r['LS'][a]}, LF = {r['LF'][a]}"]), S())
         elif t == 'FF':
-            c = [a for a in d if r['FF'][a] < r['TF'][a]] or [a for a in d if r['TF'][a] > 0]
+            c = [a for a in d if succ[a] and r['FF'][a] < r['TF'][a]] or [a for a in d if succ[a] and r['TF'][a] > 0]
             if not c: continue
-            a = rng.choice(c)
-            s = succ[a]; nxt = min([r['ES'][x] for x in s], default=T)
-            how = f"its successor{'s' if len(s)>1 else ''} {', '.join(s)} start{'' if len(s)>1 else 's'} at {nxt} at the earliest" if s else f"it ends at the finish ({T})"
-            add(C6, f"{given} What is the free float of activity {a}?", f"{r['FF'][a]} days" if r['FF'][a] != 1 else "1 day",
-                uniq3(f"{r['FF'][a]} days", [f"{r['TF'][a]} days", f"{r['TF'][a]+r['FF'][a]+1} days", "0 days", f"{d[a]} days"], [f"{r['FF'][a]+k} days" for k in (1, 2, 3, 4)]),
-                f"Free float = ES(successor) − EF(current). {a} finishes at {r['EF'][a]} at the earliest and {how}: free float = {nxt} − {r['EF'][a]} = {r['FF'][a]}. Its total float is {r['TF'][a]}: free float can never be more than total float.",
-                "09-floats", data, S())
+            a = rng.choice(c); s_ = succ[a]; nxt = min(r['ES'][x] for x in s_)
+            add(C6, f"Activity {a} finishes at the earliest at {r['EF'][a]} (EF). The earliest starts of its successors are given. What is the free float of {a}?", days(r['FF'][a]),
+                uniq3(days(r['FF'][a]), [days(max(r['ES'][x] for x in s_) - r['EF'][a]), days(r['TF'][a]), "0 days"], [days(r['FF'][a] + k) for k in (1, 2, 3, 4)]),
+                f"Rule: free float = ES of the successor − EF of the current activity. With several successors, take the earliest one: {nxt} − {r['EF'][a]} = {r['FF'][a]}. (Its total float is {r['TF'][a]}: free float is never more than total float.)",
+                "09-floats", net + given_box([f"ES of {x} = {r['ES'][x]}" for x in s_] + [f"EF of {a} = {r['EF'][a]}"]), S())
         elif t == 'DL':
             c = [a for a in d if r['TF'][a] > 0]
             if not c: continue
-            a = rng.choice(c); k = r['TF'][a] + rng.randint(1, 3)
-            d2 = dict(d); d2[a] += k; T2 = cpm(d2, p)['T']
-            add(C6, f"{given} Activity {a} is delayed by {k} days. What is the new project completion time?", f"{T2} days",
-                uniq3(f"{T2} days", [f"{T} days", f"{T+k} days", f"{T+r['TF'][a]} days"], [f"{T2+x} days" for x in (1, 2, -1, 3)]),
-                f"{a} has a total float of {r['TF'][a]} days. A delay of {k} days uses the float and pushes the end by {k} − {r['TF'][a]} = {k - r['TF'][a]} days: {T} → {T2} days.",
-                "09-floats", data, S())
+            a = rng.choice(c); k = r['TF'][a] + rng.randint(1, 3) if rng.random() < .6 else max(1, r['TF'][a] - 1)
+            T2 = T + max(0, k - r['TF'][a])
+            add(C6, f"The project lasts {T} days and activity {a} has a total float of {r['TF'][a]} days. {a} is delayed by {k} days. What is the new project completion time?", days(T2),
+                uniq3(days(T2), [days(T), days(T + k), days(T + r['TF'][a])], [days(T2 + x) for x in (1, 2, 3)]),
+                f"Rule: total float is the delay allowed without moving the project end. {'The delay (' + str(k) + ') is within the float (' + str(r['TF'][a]) + '): the end does not move.' if k <= r['TF'][a] else 'Only the part above the float moves the end: ' + str(k) + ' − ' + str(r['TF'][a]) + ' = ' + str(k - r['TF'][a]) + ' days.'} New duration: {T2} days.",
+                "09-floats", net + given_box([f"Project duration = {T} days", f"Total float of {a} = {r['TF'][a]} days"]), S())
         elif t == 'CD':
-            c = [a for a in d if r['TF'][a] == 0]
-            a = rng.choice(c); k = rng.randint(1, 4)
-            add(C5, f"{given} Activity {a} takes {k} more days than planned. What is the new project completion time?", f"{T+k} days",
-                uniq3(f"{T+k} days", [f"{T} days", f"{T+k-1} days", f"{T+2*k} days"], [f"{T+k+x} days" for x in (1, 2, 3)]),
-                f"{a} is on the critical path ({crit}), so its slack is 0: every day of delay moves the project end. {T} + {k} = {T+k} days.",
-                "13-cp-step3", data, S())
+            a = rng.choice([x for x in d if r['TF'][x] == 0]); k = rng.randint(1, 4)
+            add(C5, f"The critical path is {crit} ({T} days). Activity {a} takes {k} more days than planned. What is the new project completion time?", days(T + k),
+                uniq3(days(T + k), [days(T), days(T + k - 1), days(T + 2 * k)], [days(T + k + x) for x in (1, 2, 3)]),
+                f"Rule: an activity on the critical path has zero slack, so every day of delay moves the project end by one day: {T} + {k} = {T + k} days.",
+                "13-cp-step3", net, S())
         elif t == 'PR':
             c = [a for a in d if len(p[a]) >= 2]
             if not c: continue
@@ -188,9 +189,8 @@ def net_questions(rng, d, p, show, types):
             others = [x for x in d if x != a and x not in p[a]]
             w1 = ", ".join(sorted(p[a][:-1] + [rng.choice(others)])) if others else "None"
             w2 = ", ".join(succ[a]) if succ[a] else "None, it can start at once"
-            w3 = p[a][0] + " only"
             add(C4, f"Use the network diagram. Which activities must be finished before {a} can start?", okp,
-                uniq3(okp, [w1, w2, w3], ["All the other activities", "None, it can start at once"]),
+                uniq3(okp, [w1, w2, p[a][0] + " only"], ["All the other activities", "None, it can start at once"]),
                 f"In an activity-on-node diagram every arrow is a finish-to-start link. The arrows that point into {a} come from {okp}: all of them must be finished before {a} starts.",
                 "24-network-diagrams", svg_net(d, p), S())
 
@@ -245,6 +245,9 @@ def ev_questions(seed, count):
                + f"<tr class='crit'><td><b>Total</b></td><td class='n'><b>{PV:g}</b></td><td class='n'><b>{EV:g}</b></td><td class='n'><b>{AC:g}</b></td></tr></table>"
                f"<div class='cap'>SV = EV − PV = {EV-PV:+g} k€, CV = EV − AC = {EV-AC:+g} k€, SPI = EV/PV = {EV/PV:.2f}, CPI = EV/AC = {EV/AC:.2f}.</div>")
         k = kinds[made % len(kinds)]
+        if k not in ('EV', 'PV'):
+            data = (f"<table class='qt'><tr><th>Today</th><th class='n'>Value</th></tr><tr><td>Planned value (PV)</td><td class='n'>{PV:g} k€</td></tr>"
+                    f"<tr><td>Earned value (EV)</td><td class='n'>{EV:g} k€</td></tr><tr><td>Actual cost (AC)</td><td class='n'>{AC:g} k€</td></tr></table>")
         sched = "ahead of schedule" if EV > PV else "behind schedule"; cost_s = "under budget" if EV > AC else "over budget"
         if k == 'EV':
             add(C7, "What is the earned value (EV) of the project today?", money(EV), uniq3(money(EV), [money(PV), money(AC), money(sum(b for _, b, *_ in tasks))], [money(EV + x) for x in (5, 10, 15)]),
@@ -253,16 +256,16 @@ def ev_questions(seed, count):
             add(C7, "What is the planned value (PV) of the project today?", money(PV), uniq3(money(PV), [money(EV), money(AC), money(sum(b for _, b, *_ in tasks))], [money(PV + x) for x in (5, 10, 15)]),
                 "PV = the authorized budget of the work SCHEDULED to be done by today = Σ budget × planned %.", "21-cost-values", data, sol)
         elif k == 'CV':
-            add(C7, "What is the cost variance CV = EV − AC today?", f"{EV-AC:+g} k€", uniq3(f"{EV-AC:+g} k€", [f"{AC-EV:+g} k€", f"{EV-PV:+g} k€", f"{PV-AC:+g} k€"], [f"{EV-AC+x:+g} k€" for x in (5, 10, -5)]),
+            add(C7, "Using the values below, what is the cost variance (CV)?", f"{EV-AC:+g} k€", uniq3(f"{EV-AC:+g} k€", [f"{AC-EV:+g} k€", f"{EV-PV:+g} k€", f"{PV-AC:+g} k€"], [f"{EV-AC+x:+g} k€" for x in (5, 10, -5)]),
                 f"EV = {EV:g}, AC = {AC:g}. CV = {EV:g} − {AC:g} = {EV-AC:+g} k€: the project is {cost_s}.", "21-cost-values", data, sol, EVX)
         elif k == 'SV':
-            add(C7, "What is the schedule variance SV = EV − PV today?", f"{EV-PV:+g} k€", uniq3(f"{EV-PV:+g} k€", [f"{PV-EV:+g} k€", f"{EV-AC:+g} k€", f"{AC-PV:+g} k€"], [f"{EV-PV+x:+g} k€" for x in (5, 10, -5)]),
+            add(C7, "Using the values below, what is the schedule variance (SV)?", f"{EV-PV:+g} k€", uniq3(f"{EV-PV:+g} k€", [f"{PV-EV:+g} k€", f"{EV-AC:+g} k€", f"{AC-PV:+g} k€"], [f"{EV-PV+x:+g} k€" for x in (5, 10, -5)]),
                 f"EV = {EV:g}, PV = {PV:g}. SV = {EV:g} − {PV:g} = {EV-PV:+g} k€: the project is {sched}.", "21-cost-values", data, sol, EVX)
         elif k == 'CPI':
-            add(C7, "What is the cost performance index CPI = EV / AC?", f"{EV/AC:.2f}", uniq3(f"{EV/AC:.2f}", [f"{AC/EV:.2f}", f"{EV/PV:.2f}", f"{PV/AC:.2f}"], [f"{EV/AC+x:.2f}" for x in (0.1, 0.2, -0.1)]),
+            add(C7, "Using the values below, what is the cost performance index (CPI)?", f"{EV/AC:.2f}", uniq3(f"{EV/AC:.2f}", [f"{AC/EV:.2f}", f"{EV/PV:.2f}", f"{PV/AC:.2f}"], [f"{EV/AC+x:.2f}" for x in (0.1, 0.2, -0.1)]),
                 f"CPI = {EV:g} / {AC:g} = {EV/AC:.2f}. {'Above' if EV>AC else 'Below'} 1 means {cost_s}.", "21-cost-values", data, sol, EVX)
         elif k == 'SPI':
-            add(C7, "What is the schedule performance index SPI = EV / PV?", f"{EV/PV:.2f}", uniq3(f"{EV/PV:.2f}", [f"{PV/EV:.2f}", f"{EV/AC:.2f}", f"{AC/PV:.2f}"], [f"{EV/PV+x:.2f}" for x in (0.1, 0.2, -0.1)]),
+            add(C7, "Using the values below, what is the schedule performance index (SPI)?", f"{EV/PV:.2f}", uniq3(f"{EV/PV:.2f}", [f"{PV/EV:.2f}", f"{EV/AC:.2f}", f"{AC/PV:.2f}"], [f"{EV/PV+x:.2f}" for x in (0.1, 0.2, -0.1)]),
                 f"SPI = {EV:g} / {PV:g} = {EV/PV:.2f}. {'Above' if EV>PV else 'Below'} 1 means {sched}.", "21-cost-values", data, sol, EVX)
         else:
             okk = f"{sched.capitalize()} and {cost_s}"
