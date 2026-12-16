@@ -10,7 +10,8 @@
 </div></header>
 <main>
 <a class="card" style="--i:0" href="materials-qcm/"><div class="ic">⚛</div><div><strong>Materials Science – practice QCMs</strong><span>10 versions of 20 questions, with course slides</span></div><div class="go">→</div></a>
-<div class="card orange" id="board" style="--i:1"></div>
+<a class="card" style="--i:1" href="pm-qcm/"><div class="ic">📅</div><div><strong>Project Management – practice QCMs</strong><span>10 versions of 20 questions, with cleaned-up class slides</span></div><div class="go">→</div></a>
+<div class="card orange" id="board" style="--i:2"></div>
 </main>
 <script src="_shared/player.js"></script>
 <script>
@@ -31,7 +32,7 @@ function board() {
   <h3 style="font-size:1rem;margin:18px 0 6px">Latest results</h3><table>
   ${all.slice(-8).reverse().map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.version)}</td><td class="n"><strong>${a.score20}</strong> / 20</td><td class="n muted">${fmt(a.date)}</td></tr>`).join("")}</table>
   <p class="muted" style="margin:12px 0 0">Scores are kept in this browser only (there is no shared leaderboard on this site). <a href="#" id="reset">Clear my scores</a></p>`;
-  document.getElementById("reset").onclick = e => { e.preventDefault(); if (confirm("Delete all scores saved in this browser?")) { localStorage.removeItem("site-scores"); Object.keys(localStorage).filter(k => k.startsWith("mqcm2-best-")).forEach(k => localStorage.removeItem(k)); board(); } };
+  document.getElementById("reset").onclick = e => { e.preventDefault(); if (confirm("Delete all scores saved in this browser?")) { localStorage.removeItem("site-scores"); Object.keys(localStorage).filter(k => k.startsWith("mqcm2-best-") || k.startsWith("pmqcm-best-")).forEach(k => localStorage.removeItem(k)); board(); } };
 }
 board();
 </script></body></html>

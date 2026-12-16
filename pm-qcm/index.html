@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3B1458">
+<title>Project Management – practice QCMs</title>
+<link rel="stylesheet" href="../_shared/theme.css">
+</head>
+<body>
+<header class="hero"><div class="in" id="hero"></div></header>
+<main id="app"></main>
+<div id="lightbox" onclick="this.style.display='none'"><img alt=""></div>
+<script src="../_shared/player.js"></script>
+<script src="qcm-data.js"></script>
+<script>
+const V = window.QCM_VERSIONS, app = document.getElementById("app"), hero = document.getElementById("hero");
+const L = "ABCD";
+let state = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const best = i => { try { return JSON.parse(localStorage.getItem("pmqcm-best-" + i)); } catch { return null; } };
+const to20 = (s, n) => Math.round(s / n * 20 * 10) / 10;
+const homeLink = () => `<a href="../">${(window.Player && Player.homeLabel) || "Home"}</a>`;
+
+function setHero(title, text, meta) {
+  hero.innerHTML = `<h1>${title}</h1>${text ? `<p>${text}</p>` : ""}<div class="meta">${meta || ""}</div>`;
+  if (window.Player) Player.refresh();
+}
+
+function home() {
+  state = null; scrollTo(0, 0);
+  setHero("Project Management – practice QCMs",
+    `Project Management introduction. 10 versions of ${V[0].questions.length} questions built from the class slides: definitions, lifecycle, scope, time management and networks, critical path (PERT/CPM), total and free float, cost (PV, EV, AC), quality and risk. Answers stick to the slide definitions. After each answer you see if you got it, why, and a cleaned-up photo of the slide. Score out of 20 at the end.`,
+    `<span id="player"></span> · ${homeLink()}`);
+  const done = V.map((_, i) => best(i)).filter(Boolean);
+  app.innerHTML = `
+  ${done.length ? `<div class="stat card orange" style="--i:0"><div><b>${done.length} / ${V.length}</b><span>versions done</span></div>
+    <div><b>${Math.round(done.reduce((x, b) => x + b.s20, 0) / done.length * 10) / 10}</b><span>average best / 20</span></div>
+    <div><b>${Math.max(...done.map(b => b.s20))}</b><span>top score / 20</span></div></div>` : ""}
+  <div class="card" style="--i:1"><h2>Pick a version</h2><div class="grid">${V.map((v, i) => {
+    const b = best(i);
+    return `<button class="vbtn ${b ? "done" : ""}" style="--i:${i}" onclick="start(${i})"><div class="num">${i + 1}</div><strong>${esc(v.name)}</strong>
+      <span class="${b ? "best" : ""}">${b ? "Best: " + b.s20 + " / 20" : "Not done yet"}</span></button>`;
+  }).join("")}</div></div>
+  <div class="card violet" style="--i:2"><h2>What is covered</h2><table>${chapters().map(c => `<tr><td>${esc(c)}</td></tr>`).join("")}</table>
+  <p class="muted" style="margin:12px 0 0">Every version mixes all chapters. Tip: tap a course screenshot to see it full screen.</p></div>`;
+}
+function chapters() { return [...new Set(V.flatMap(v => v.questions.map(q => q.chapter)))].sort(); }
+
+function start(i) {
+  state = { v: i, qs: V[i].questions, k: 0, answers: [] };
+  setHero(esc(V[i].name), "", `<span id="player"></span> · ${homeLink()}`);
+  render();
+}
+
+function render() {
+  const { qs, k } = state, q = qs[k], a = state.answers[k];
+  const done = a !== undefined;
+  const score = state.answers.filter((x, j) => x === qs[j].answer).length;
+  if (!done) scrollTo(0, 0);
+  app.innerHTML = `<div class="top"><a href="#" onclick="home();return false">← All versions</a>
+    <span class="pill">Question <b>${k + 1}</b> / ${qs.length} · Score <b>${score}</b></span></div>
+  <div class="bar"><div style="width:${(k + (done ? 1 : 0)) / qs.length * 100}%"></div></div>
+  <div class="card" ${done ? 'style="animation:none"' : ""}>
+    <span class="chap">${esc(q.chapter)}</span>
+    <p class="qtext">${esc(q.question)}</p>
+    ${q.choices.map((c, j) => {
+      let cls = "";
+      if (done) cls = j === q.answer ? "right" : j === a ? "wrong" : "dim";
+      return `<button class="opt ${cls}" style="--i:${j}" ${done ? "disabled" : ""} onclick="pick(${j})"><b>${L[j]}</b><span>${esc(c)}</span></button>`;
+    }).join("")}
+    ${done ? feedback(q, a) : ""}
+  </div>`;
+}
+
+function feedback(q, a) {
+  const ok = a === q.answer, last = state.k === state.qs.length - 1;
+  return `<div class="verdict ${ok ? "ok" : "ko"}">${ok ? "✓ Correct!" : "✗ Wrong. The answer is " + L[q.answer] + "."}</div>
+  <div class="expl">${esc(q.explanation)}
+    <div class="where">📍 In your course: <strong>${esc(q.where)}</strong></div>
+    ${q.ext ? `<div class="ext">📚 Outside source: ${esc(q.ext)}</div>` : ""}
+    <div class="shot" onclick="zoom('${q.image}')"><img src="${q.image}" alt="Course page" loading="lazy"><small>${esc(q.where)} (tap to enlarge)</small></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="next()">${last ? "See my score" : "Next question →"}</button></div>`;
+}
+
+function pick(j) {
+  if (state.answers[state.k] !== undefined) return;
+  state.answers[state.k] = j;
+  render();
+  const v = document.querySelector(".verdict"); if (v) v.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function next() { if (state.k < state.qs.length - 1) { state.k++; render(); } else results(); }
+function zoom(src) { const lb = document.getElementById("lightbox"); lb.querySelector("img").src = src; lb.style.display = "flex"; }
+
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#80276C", "#FFA300", "#7B3FAE", "#E1CCDC", "#3B1458"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = cols[i % cols.length];
+    c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
+    c.style.animationDelay = Math.random() * .6 + "s";
+    document.body.append(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+function results() {
+  const { qs, answers, v } = state;
+  const s = answers.filter((x, j) => x === qs[j].answer).length, s20 = to20(s, qs.length);
+  const b = best(v); if (!b || s20 > b.s20) localStorage.setItem("pmqcm-best-" + v, JSON.stringify({ s20 }));
+  const per = {};
+  qs.forEach((q, j) => { per[q.chapter] ??= [0, 0]; per[q.chapter][1]++; if (answers[j] === q.answer) per[q.chapter][0]++; });
+  const missed = qs.map((q, j) => ({ q, j })).filter(o => answers[o.j] !== o.q.answer);
+  const msg = s20 >= 16 ? "Excellent, you are ready." : s20 >= 12 ? "Good. Review the missed questions below." : s20 >= 10 ? "Just passing. Go over the chapters with the most misses." : "Keep going: review the missed questions, then try another version.";
+  const ring = s20 >= 16 ? "var(--ok)" : s20 >= 10 ? "var(--purple)" : "var(--orange)";
+  scrollTo(0, 0);
+  app.innerHTML = `<div class="top"><a href="#" onclick="home();return false">← All versions</a><span class="pill">${esc(V[v].name)} · finished</span></div>
+  <div class="card orange"><h2>Your score</h2>
+    <div class="result"><div class="ring" id="ring" style="--ring:${ring}"><div><div class="score"><span id="cnt">0</span><small>/ 20</small></div></div></div>
+    <div style="flex:1;min-width:200px"><p style="margin:0 0 6px"><strong>${s} correct out of ${qs.length} questions.</strong></p><p class="muted" style="margin:0">${msg}</p>
+    <p class="where" id="saved">Saving your score…</p></div></div>
+    <div class="actions"><button class="btn" onclick="start(${v})">Retry this version</button>
+    ${v < V.length - 1 ? `<button class="btn light" onclick="start(${v + 1})">Next version →</button>` : ""}
+    <button class="btn light" onclick="home()">All versions</button>
+    <a class="btn light" href="../">${(window.Player && Player.homeLabel) || "Home"}</a></div></div>
+  <div class="card violet" style="--i:1"><h2>By chapter</h2><table>${Object.entries(per).sort().map(([c, [g, n]]) =>
+    `<tr><td>${esc(c)}</td><td class="n" style="color:${g === n ? "var(--ok)" : g === 0 ? "var(--bad)" : "inherit"}"><b>${g}</b> / ${n}</td></tr>`).join("")}</table></div>
+  ${missed.length ? `<div class="card" style="--i:2"><h2>Questions to review (${missed.length})</h2>${missed.map(({ q, j }) => `<div class="miss">
+     <p><strong>${j + 1}. ${esc(q.question)}</strong></p>
+     <p style="color:var(--bad)">Your answer: ${esc(q.choices[answers[j]])}</p>
+     <p style="color:var(--ok)">Right answer: ${esc(q.choices[q.answer])}</p>
+     <p class="where">📍 ${esc(q.where)} · <a href="#" onclick="zoom('${q.image}');return false">see the page</a></p></div>`).join("")}</div>` : ""}`;
+  // Count-up and ring fill
+  const cnt = document.getElementById("cnt"), r = document.getElementById("ring"), t0 = performance.now(), dur = 1100;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    cnt.textContent = (Math.round(s20 * e * 10) / 10).toString();
+    r.style.setProperty("--p", s20 / 20 * 100 * e);
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+  if (s20 >= 16) setTimeout(confetti, 600);
+  const saved = window.Player ? Player.saveScore({ quiz: "Project Management QCM", version: V[v].name, correct: s, total: qs.length })
+                              : Promise.resolve("");
+  saved.then(m => { const el = document.getElementById("saved"); if (el) el.textContent = m; });
+}
+
+home();
+</script>
+</body>
+</html>
