@@ -2,6 +2,11 @@ import sys, json, random
 sys.path.insert(0, '.')
 from bank3 import B
 from overrides import apply; apply(B)
+from gen import G
+B = [q for q in B if 'ABC Associates' not in q['question'] and not q['question'].startswith('Project: ')]
+for q in B:
+    q.setdefault('kind', 'ex' if (q['question'].startswith('Activity X') or 'PV =' in q['question'] or 'EV =' in q['question'] or 'EV = ' in q['question']) else 'def')
+B = B + G
 WHERE = {
  '01-content':'Introduction – Content', '02-features-1':'Definitions – Project features (1): Temporary, Unique result',
  '03-features-2':'Definitions – Project features (2): Progressive elaboration', '04-examples':'Definitions – Examples',
@@ -18,10 +23,10 @@ WHERE = {
  '26-durations':'Project time management – activity duration and schedule', '27-scope-pmi':'Project scope management (PMI chap 5)',
  '28-product-project-scope':'Project scope management – Product vs Project scope', '29-whiteboard-cp':'Whiteboard – critical path example (in class)',
 }
-PER = {"1":2,"2":2,"3":2,"4":3,"5":4,"6":2,"7":2,"8":2,"9":1}
+PER = {("1","def"):2,("2","def"):1,("3","def"):2,("4","def"):1,("4","ex"):1,("5","def"):1,("5","ex"):4,("6","def"):1,("6","ex"):2,("7","def"):1,("7","ex"):2,("8","def"):1,("9","def"):1}
 rng = random.Random(7)
 by = {}
-for q in B: by.setdefault(q['chapter'][0], []).append(q)
+for q in B: by.setdefault((q['chapter'][0], q['kind']), []).append(q)
 for k in by: rng.shuffle(by[k])
 for k,n in PER.items(): assert len(by[k]) >= 10*n, (k, len(by[k]))
 longest = 0; pos = [0]*4; versions = []
@@ -37,13 +42,13 @@ for v in range(10):
             assert q['img'] in WHERE, q['img']
             qs.append(dict(chapter=q['chapter'], question=q['question'], choices=ch, answer=a,
                            explanation=q['explanation'], image=f"pages/{q['img']}.jpg",
-                           where=WHERE[q['img']], ext=q['ext']))
-    rng.shuffle(qs)
-    # keep chapter order loosely: sort by chapter so the quiz flows
+                           where=WHERE[q['img']], ext=q['ext'], data=q.get('data'), sol=q.get('sol')))
     qs.sort(key=lambda x: x['chapter'])
     versions.append(dict(name=f"Version {v+1}", questions=qs))
 tot = sum(len(v['questions']) for v in versions)
-print('questions', tot, 'correct strictly longest', longest, f'{longest/tot:.0%}', 'positions', pos)
+from collections import Counter
+print({k: len(v) for k, v in by.items()})
+print('questions', tot, 'with data', sum(1 for v in versions for q in v['questions'] if q['data']), 'correct strictly longest', longest, f'{longest/tot:.0%}', 'positions', pos)
 if '--write' in sys.argv:
     open('../../pm-qcm/qcm-data.js','w').write("// Generated question bank: 10 versions. Edit the bank scripts, not this file.\nwindow.QCM_VERSIONS = " + json.dumps(versions, ensure_ascii=False, indent=1) + ";\n")
 if '--list' in sys.argv:
